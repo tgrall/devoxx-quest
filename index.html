@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Devoxx Quest — Devoxx France 2026</title>
+    <link rel="icon" href="data:," />
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: #0b1021;
+        color: #e6e6fa;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        height: 100%;
+        overflow: hidden;
+      }
+      #game {
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #game canvas {
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+        box-shadow: 0 0 40px #4338ca;
+      }
+      .loading {
+        font-family: monospace;
+        color: #a5b4fc;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="game"><div class="loading">Loading Devoxx Quest…</div></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

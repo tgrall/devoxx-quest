@@ -1,0 +1,24 @@
+{
+  "name": "devoxx-quest",
+  "version": "0.1.0",
+  "description": "A Pokémon-like quest game set at Devoxx France 2026",
+  "type": "module",
+  "scripts": {
+    "fetch-data": "tsx scripts/fetch-data.ts",
+    "prebuild": "npm run fetch-data",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "phaser": "^3.80.1"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "cheerio": "^1.0.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}

@@ -1,0 +1,100 @@
+import Phaser from "phaser";
+import type { PlayerStateStore } from "../systems/PlayerState";
+import { PLAYER_EVENTS, xpProgressToNextLevel } from "../systems/PlayerState";
+import { Sfx } from "../systems/Sfx";
+
+export default class HudScene extends Phaser.Scene {
+  private levelText!: Phaser.GameObjects.Text;
+  private xpBarBg!: Phaser.GameObjects.Rectangle;
+  private xpBarFg!: Phaser.GameObjects.Rectangle;
+  private pointsText!: Phaser.GameObjects.Text;
+  private cardsText!: Phaser.GameObjects.Text;
+  private badgesText!: Phaser.GameObjects.Text;
+  private toastContainer!: Phaser.GameObjects.Container;
+
+  constructor() {
+    super("HudScene");
+  }
+
+  create() {
+    const player = this.registry.get("player") as PlayerStateStore;
+
+    const bar = this.add.rectangle(0, 0, this.scale.width, 44, 0x0b1021, 0.85).setOrigin(0, 0);
+    bar.setStrokeStyle(1, 0x4338ca, 0.8);
+
+    this.levelText = this.add.text(12, 10, "", {
+      fontFamily: "monospace",
+      fontSize: "14px",
+      color: "#a5b4fc",
+    });
+
+    this.xpBarBg = this.add.rectangle(120, 18, 240, 12, 0x1f2937).setOrigin(0, 0.5);
+    this.xpBarFg = this.add.rectangle(120, 18, 0, 10, 0x22d3ee).setOrigin(0, 0.5);
+
+    this.pointsText = this.add.text(380, 10, "", { fontFamily: "monospace", fontSize: "14px", color: "#fde68a" });
+    this.cardsText = this.add.text(480, 10, "", { fontFamily: "monospace", fontSize: "14px", color: "#c084fc" });
+    this.badgesText = this.add.text(580, 10, "", { fontFamily: "monospace", fontSize: "14px", color: "#34d399" });
+
+    this.add.text(this.scale.width - 8, 10, "I inv • B badges • M mute • ESC menu", {
+      fontFamily: "monospace",
+      fontSize: "11px",
+      color: "#6b7280",
+    }).setOrigin(1, 0);
+
+    this.toastContainer = this.add.container(this.scale.width / 2, 80);
+
+    const muteKey = this.input.keyboard?.addKey("M");
+    muteKey?.on("down", () => {
+      Sfx.mute(!Sfx.isMuted());
+      this.showToast(Sfx.isMuted() ? "🔇 Muted" : "🔊 Sound on");
+      if (!Sfx.isMuted()) Sfx.click();
+    });
+
+    this.refresh();
+
+    player.events.on(PLAYER_EVENTS.CHANGE, () => this.refresh(), this);
+    player.events.on(PLAYER_EVENTS.TOAST, (msg: string) => this.showToast(msg), this);
+    player.events.on(PLAYER_EVENTS.LEVEL_UP, () => Sfx.levelUp(), this);
+
+    this.events.on(Phaser.Scenes.Events.SHUTDOWN, () => {
+      player.events.off(PLAYER_EVENTS.CHANGE, undefined, this);
+      player.events.off(PLAYER_EVENTS.TOAST, undefined, this);
+      player.events.off(PLAYER_EVENTS.LEVEL_UP, undefined, this);
+    });
+  }
+
+  private refresh() {
+    const player = this.registry.get("player") as PlayerStateStore;
+    const s = player.value;
+    const prog = xpProgressToNextLevel(s);
+    this.levelText.setText(`${s.name} · Lv ${s.level}`);
+    this.xpBarFg.width = Math.max(0, Math.min(1, prog.ratio)) * 240;
+    this.pointsText.setText(`⭐ ${s.points}`);
+    this.cardsText.setText(`🃏 ${s.cards.length}`);
+    this.badgesText.setText(`🏅 ${s.badges.length}`);
+  }
+
+  private showToast(msg: string) {
+    const bg = this.add.rectangle(0, 0, 0, 30, 0x1e1b4b, 0.95).setStrokeStyle(1, 0x818cf8, 0.8);
+    const txt = this.add.text(0, 0, msg, {
+      fontFamily: "monospace",
+      fontSize: "13px",
+      color: "#e0e7ff",
+    }).setOrigin(0.5);
+    bg.width = txt.width + 24;
+    const container = this.add.container(0, 0, [bg, txt]);
+    this.toastContainer.add(container);
+    // Stack: move existing siblings up
+    const siblings = this.toastContainer.list as Phaser.GameObjects.Container[];
+    siblings.forEach((c, i) => {
+      this.tweens.add({ targets: c, y: (siblings.length - 1 - i) * -36, duration: 150 });
+    });
+    this.tweens.add({
+      targets: container,
+      alpha: { from: 1, to: 0 },
+      delay: 2400,
+      duration: 600,
+      onComplete: () => container.destroy(),
+    });
+  }
+}

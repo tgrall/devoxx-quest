@@ -1,0 +1,164 @@
+import Phaser from "phaser";
+import type { PlayerStateStore } from "../systems/PlayerState";
+import { ACHIEVEMENTS } from "../systems/Achievements";
+import type { Sponsor } from "../types";
+
+interface InventorySceneData { tab: "cards" | "badges" | "stats"; onDone: () => void }
+
+export default class InventoryScene extends Phaser.Scene {
+  constructor() { super("InventoryScene"); }
+  private params!: InventorySceneData;
+  private activeTab: InventorySceneData["tab"] = "cards";
+
+  init(data: InventorySceneData) { this.params = data; this.activeTab = data.tab; }
+
+  create() {
+    this.render();
+
+    const close = () => { this.params.onDone(); this.scene.stop(); };
+    this.input.keyboard!.on("keydown-ESC", close);
+    this.input.keyboard!.on("keydown-I", close);
+    this.input.keyboard!.on("keydown-B", close);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.input.keyboard?.removeAllListeners());
+  }
+
+  private render() {
+    this.children.removeAll();
+    const { width, height } = this.scale;
+    this.add.rectangle(0, 0, width, height, 0x000000, 0.9).setOrigin(0).setInteractive();
+    const cx = width / 2;
+
+    this.add.text(cx, 30, "🎒 INVENTORY", {
+      fontFamily: "monospace", fontSize: "26px", color: "#a5b4fc", fontStyle: "bold",
+    }).setOrigin(0.5, 0);
+
+    const tabs: { key: InventorySceneData["tab"]; label: string }[] = [
+      { key: "cards", label: "🃏 Skill Cards" },
+      { key: "badges", label: "🏅 Badges" },
+      { key: "stats", label: "📊 Stats" },
+    ];
+    tabs.forEach((t, i) => {
+      const x = cx + (i - 1) * 200;
+      const active = this.activeTab === t.key;
+      const btn = this.add.text(x, 90, t.label, {
+        fontFamily: "monospace", fontSize: "16px",
+        color: active ? "#fef3c7" : "#9ca3af",
+        backgroundColor: active ? "#4338ca" : "#1f2937",
+        padding: { left: 14, right: 14, top: 8, bottom: 8 },
+      }).setOrigin(0.5).setInteractive({ useHandCursor: true });
+      btn.on("pointerdown", () => { this.activeTab = t.key; this.render(); });
+    });
+
+    if (this.activeTab === "cards") this.renderCards();
+    else if (this.activeTab === "badges") this.renderBadges();
+    else this.renderStats();
+
+    this.add.text(cx, height - 24, "ESC / I / B to close", {
+      fontFamily: "monospace", fontSize: "12px", color: "#6b7280",
+    }).setOrigin(0.5);
+  }
+
+  private renderCards() {
+    const player = this.registry.get("player") as PlayerStateStore;
+    const cards = player.value.cards;
+    const cx = this.scale.width / 2;
+
+    if (cards.length === 0) {
+      this.add.text(cx, 200, "No Skill Cards yet. Visit a talk room!", {
+        fontFamily: "monospace", fontSize: "16px", color: "#9ca3af",
+      }).setOrigin(0.5);
+      return;
+    }
+
+    const perRow = 3;
+    const cardW = 260, cardH = 120, gap = 16;
+    const startX = cx - (perRow * cardW + (perRow - 1) * gap) / 2 + cardW / 2;
+    const startY = 170;
+    const rarityColor: Record<string, number> = { common: 0x9ca3af, rare: 0x3b82f6, epic: 0xa855f7, legendary: 0xf59e0b };
+
+    cards.slice(0, 21).forEach((c, i) => {
+      const col = i % perRow, row = Math.floor(i / perRow);
+      const x = startX + col * (cardW + gap);
+      const y = startY + row * (cardH + gap);
+      this.add.rectangle(x, y, cardW, cardH, 0x0b1021).setStrokeStyle(2, rarityColor[c.rarity]);
+      this.add.text(x, y - 40, c.rarity.toUpperCase(), {
+        fontFamily: "monospace", fontSize: "10px", color: "#" + rarityColor[c.rarity].toString(16).padStart(6, "0"),
+      }).setOrigin(0.5);
+      this.add.text(x, y - 10, c.name, {
+        fontFamily: "monospace", fontSize: "11px", color: "#e0e7ff", wordWrap: { width: cardW - 16 }, align: "center",
+      }).setOrigin(0.5);
+      this.add.text(x, y + 40, `${c.track}  ·  +${c.xp} XP`, {
+        fontFamily: "monospace", fontSize: "10px", color: "#a5b4fc",
+      }).setOrigin(0.5);
+    });
+
+    if (cards.length > 21) {
+      this.add.text(cx, this.scale.height - 60, `…and ${cards.length - 21} more`, {
+        fontFamily: "monospace", fontSize: "12px", color: "#9ca3af",
+      }).setOrigin(0.5);
+    }
+  }
+
+  private renderBadges() {
+    const player = this.registry.get("player") as PlayerStateStore;
+    const badges = player.value.badges;
+    const cx = this.scale.width / 2;
+    const sponsors = this.registry.get("sponsors") as Sponsor[];
+
+    if (badges.length === 0) {
+      this.add.text(cx, 200, "No badges yet. Ace sponsor quizzes to earn them!", {
+        fontFamily: "monospace", fontSize: "16px", color: "#9ca3af",
+      }).setOrigin(0.5);
+    } else {
+      const perRow = 6;
+      const startX = cx - ((perRow - 1) * 110) / 2;
+      badges.forEach((b, i) => {
+        const col = i % perRow, row = Math.floor(i / perRow);
+        const x = startX + col * 110;
+        const y = 180 + row * 110;
+        this.add.circle(x, y, 36, 0xfde68a).setStrokeStyle(3, 0xb45309);
+        this.add.text(x, y, b.icon, { fontSize: "28px" }).setOrigin(0.5);
+        this.add.text(x, y + 50, b.label, {
+          fontFamily: "monospace", fontSize: "10px", color: "#e0e7ff",
+          wordWrap: { width: 100 }, align: "center",
+        }).setOrigin(0.5);
+      });
+    }
+
+    // Achievements panel
+    const yStart = 180 + Math.ceil(Math.max(badges.length, 1) / 6) * 110 + 20;
+    this.add.text(cx, yStart, "🏆 Achievements", {
+      fontFamily: "monospace", fontSize: "16px", color: "#fef3c7",
+    }).setOrigin(0.5);
+    Object.values(ACHIEVEMENTS).forEach((a, i) => {
+      const unlocked = !!player.value.achievements[a.id]?.unlocked;
+      const col = i % 3, row = Math.floor(i / 3);
+      const x = cx - 300 + col * 300;
+      const y = yStart + 30 + row * 24;
+      this.add.text(x, y, `${unlocked ? "✔" : "·"} ${a.label}`, {
+        fontFamily: "monospace", fontSize: "12px", color: unlocked ? "#34d399" : "#4b5563",
+      });
+    });
+
+    sponsors; // referenced for typing; could expand to show un-earned sponsor badges
+  }
+
+  private renderStats() {
+    const player = this.registry.get("player") as PlayerStateStore;
+    const s = player.value;
+    const cx = this.scale.width / 2;
+    const lines = [
+      `Name:            ${s.name}`,
+      `Level:           ${s.level}`,
+      `XP:              ${s.xp}`,
+      `Points:          ${s.points}`,
+      `Skill Cards:     ${s.cards.length}`,
+      `Badges:          ${s.badges.length}`,
+      `Sponsors met:    ${s.visitedSponsors.length}`,
+      `Talks attended:  ${s.attendedTalks.length}`,
+    ];
+    this.add.text(cx, 220, lines.join("\n"), {
+      fontFamily: "monospace", fontSize: "18px", color: "#e0e7ff", align: "left",
+    }).setOrigin(0.5);
+  }
+}
