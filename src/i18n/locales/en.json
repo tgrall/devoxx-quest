@@ -1,0 +1,116 @@
+{
+  "mainMenu": {
+    "title": "DEVOXX QUEST",
+    "subtitle": "Devoxx France 2026 — unofficial fan game",
+    "newGameReset": "▶  New Game  (reset)",
+    "newGame": "▶  New Game",
+    "promptName": "Your developer name?",
+    "defaultName": "Dev",
+    "continueAs": "⏵  Continue as {{name}}  (L{{level}}, {{xp}} XP)",
+    "leaderboard": "🏆  Leaderboard",
+    "settings": "⚙  Settings",
+    "controls": "Controls: Arrows/WASD to move • SPACE to interact • I inventory • B badges • ESC menu",
+    "attribution": "Data: devoxx.fr + devoxxfr2026.cfp.dev  •  Art: CC0 procedural  •  Fan project"
+  },
+  "hud": {
+    "level": "{{name}} · Lv {{level}}",
+    "points": "⭐ {{points}}",
+    "cards": "🃏 {{count}}",
+    "badges": "🏅 {{count}}",
+    "controlHints": "I inv • B badges • M mute • ESC menu",
+    "muted": "🔇 Muted",
+    "soundOn": "🔊 Sound on"
+  },
+  "venue": {
+    "talkToSponsor": "[SPACE] Talk to {{name}}",
+    "attendTalk": "[SPACE] Attend a talk in {{name}}",
+    "welcome": "Welcome to Devoxx France 2026, {{name}}!",
+    "talkRoomLabel": "🎤 {{room}}  ({{count}} talks)"
+  },
+  "quiz": {
+    "sponsorHeader": "💼 {{name}}",
+    "progress": "Tier: {{tier}}  ·  Question {{current}}/{{total}}",
+    "noQuiz": "No quiz available.",
+    "instructions": "Click or press 1–4 to answer  •  ESC to skip",
+    "complete": "Quiz complete!",
+    "results": "Correct: {{correct}}/{{total}}  ·  +{{xp}} XP  ·  +{{pts}} pts",
+    "pressContinue": "Press SPACE to continue"
+  },
+  "talk": {
+    "attending": "🎤 Attending a talk…",
+    "with": "with {{speakers}}",
+    "absorbing": "Absorbing knowledge…",
+    "skillCard": "SKILL CARD",
+    "xpAmount": "+{{xp}} XP",
+    "pressContinue": "Press SPACE to continue"
+  },
+  "inventory": {
+    "title": "🎒 INVENTORY",
+    "tabCards": "🃏 Skill Cards",
+    "tabBadges": "🏅 Badges",
+    "tabStats": "📊 Stats",
+    "noCards": "No Skill Cards yet. Visit a talk room!",
+    "andMore": "…and {{count}} more",
+    "noBadges": "No badges yet. Ace sponsor quizzes to earn them!",
+    "achievementsTitle": "🏆 Achievements",
+    "closeHint": "ESC / I / B to close",
+    "statsName": "Name:",
+    "statsLevel": "Level:",
+    "statsXp": "XP:",
+    "statsPoints": "Points:",
+    "statsCards": "Skill Cards:",
+    "statsBadges": "Badges:",
+    "statsSponsors": "Sponsors met:",
+    "statsTalks": "Talks attended:"
+  },
+  "gameOver": {
+    "leaderboardTitle": "🏆 LEADERBOARD",
+    "runComplete": "🎉 RUN COMPLETE",
+    "finalStats": "{{name}} — Level {{level}} — {{xp}} XP — {{cards}} cards — {{badges}} badges",
+    "top10": "TOP 10",
+    "columnHeaders": "RANK  NAME                LEVEL   XP      CARDS   BADGES",
+    "noRuns": "No runs yet. Be the first!",
+    "mainMenu": "▶  Main Menu"
+  },
+  "achievements": {
+    "first-steps": { "label": "First Steps", "description": "Visit your first sponsor." },
+    "first-card": { "label": "Card Collector", "description": "Capture your first Skill Card." },
+    "sponsor-5": { "label": "Networker", "description": "Visit 5 sponsors." },
+    "sponsor-all": { "label": "Lobby Legend", "description": "Visit every sponsor." },
+    "cards-10": { "label": "Talk Junkie", "description": "Collect 10 Skill Cards." },
+    "legendary": { "label": "Mythic Knowledge", "description": "Capture a legendary Skill Card." },
+    "level-5": { "label": "Rising Star", "description": "Reach level 5." },
+    "level-10": { "label": "Seasoned Dev", "description": "Reach level 10." },
+    "polyglot": { "label": "Polyglot", "description": "Collect cards from 5 different tracks." }
+  },
+  "toasts": {
+    "levelUp": "⬆ Level up! You are level {{level}}",
+    "xpWithReason": "+{{amount}} XP — {{reason}}",
+    "xpOnly": "+{{amount}} XP",
+    "badgeEarned": "🏅 Badge: {{label}}",
+    "achievementUnlocked": "🏆 Achievement: {{label}}",
+    "cardAcquired": "{{emoji}} Skill Card: {{name}} (+{{xp}} XP)"
+  },
+  "rarity": {
+    "common": "Common",
+    "rare": "Rare",
+    "epic": "Epic",
+    "legendary": "Legendary"
+  },
+  "settings": {
+    "title": "⚙ SETTINGS",
+    "language": "Language",
+    "sound": "Sound",
+    "soundOn": "On",
+    "soundOff": "Off",
+    "playerName": "Player Name",
+    "changeName": "Change",
+    "resetData": "Reset Save Data",
+    "resetConfirm": "Are you sure? This will delete all progress!",
+    "debugMode": "Debug Mode",
+    "on": "ON",
+    "off": "OFF",
+    "back": "← Back"
+  },
+  "loading": "Loading Devoxx Quest…"
+}

@@ -3,6 +3,7 @@ import type { PlayerStateStore } from "../systems/PlayerState";
 import { buildSkillCard } from "../systems/PlayerState";
 import type { Talk } from "../types";
 import { Sfx } from "../systems/Sfx";
+import { t } from "../i18n";
 
 interface TalkSceneData { talks: Talk[]; onDone: () => void }
 
@@ -25,7 +26,7 @@ export default class TalkScene extends Phaser.Scene {
 
     const cx = width / 2, cy = height / 2;
 
-    this.add.text(cx, cy - 220, "🎤 Attending a talk…", {
+    this.add.text(cx, cy - 220, t("talk.attending"), {
       fontFamily: "monospace", fontSize: "20px", color: "#a5b4fc",
     }).setOrigin(0.5);
 
@@ -40,7 +41,7 @@ export default class TalkScene extends Phaser.Scene {
     }).setOrigin(0.5);
 
     if (talk.speakers.length > 0) {
-      this.add.text(cx, cy - 88, `with ${talk.speakers.join(", ")}`, {
+      this.add.text(cx, cy - 88, t("talk.with", { speakers: talk.speakers.join(", ") }), {
         fontFamily: "monospace", fontSize: "12px", color: "#c084fc",
         wordWrap: { width: 680 }, align: "center",
       }).setOrigin(0.5);
@@ -50,7 +51,7 @@ export default class TalkScene extends Phaser.Scene {
     const barBg = this.add.rectangle(cx, cy + 20, 320, 18, 0x1f2937).setStrokeStyle(2, 0xa5b4fc);
     const barFg = this.add.rectangle(cx - 160, cy + 20, 0, 16, 0x22d3ee).setOrigin(0, 0.5);
 
-    const hint = this.add.text(cx, cy + 60, "Absorbing knowledge…", {
+    const hint = this.add.text(cx, cy + 60, t("talk.absorbing"), {
       fontFamily: "monospace", fontSize: "13px", color: "#a5b4fc",
     }).setOrigin(0.5);
     hint;
@@ -86,8 +87,8 @@ export default class TalkScene extends Phaser.Scene {
     cardBg.setScale(0);
     this.tweens.add({ targets: cardBg, scale: 1, duration: 420, ease: "Back.easeOut" });
 
-    this.add.text(cx, cy - 180, "SKILL CARD", { fontFamily: "monospace", fontSize: "14px", color: "#e5e7eb" }).setOrigin(0.5);
-    this.add.text(cx, cy - 150, card.rarity.toUpperCase(), {
+    this.add.text(cx, cy - 180, t("talk.skillCard"), { fontFamily: "monospace", fontSize: "14px", color: "#e5e7eb" }).setOrigin(0.5);
+    this.add.text(cx, cy - 150, t(`rarity.${card.rarity}`).toUpperCase(), {
       fontFamily: "monospace", fontSize: "22px", color: colorHex(color), fontStyle: "bold",
     }).setOrigin(0.5);
 
@@ -101,11 +102,11 @@ export default class TalkScene extends Phaser.Scene {
       wordWrap: { width: 300 }, align: "center",
     }).setOrigin(0.5);
 
-    this.add.text(cx, cy + 150, `+${card.xp} XP`, {
+    this.add.text(cx, cy + 150, t("talk.xpAmount", { xp: card.xp }), {
       fontFamily: "monospace", fontSize: "28px", color: "#22d3ee", fontStyle: "bold",
     }).setOrigin(0.5);
 
-    this.add.text(cx, cy + 230, "Press SPACE to continue", {
+    this.add.text(cx, cy + 230, t("talk.pressContinue"), {
       fontFamily: "monospace", fontSize: "13px", color: "#6b7280",
     }).setOrigin(0.5);
 

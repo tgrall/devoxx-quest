@@ -2,6 +2,7 @@ import Phaser from "phaser";
 import type { PlayerStateStore } from "../systems/PlayerState";
 import { ACHIEVEMENTS } from "../systems/Achievements";
 import type { Sponsor } from "../types";
+import { t } from "../i18n";
 
 interface InventorySceneData { tab: "cards" | "badges" | "stats"; onDone: () => void }
 
@@ -28,14 +29,14 @@ export default class InventoryScene extends Phaser.Scene {
     this.add.rectangle(0, 0, width, height, 0x000000, 0.9).setOrigin(0).setInteractive();
     const cx = width / 2;
 
-    this.add.text(cx, 30, "🎒 INVENTORY", {
+    this.add.text(cx, 30, t("inventory.title"), {
       fontFamily: "monospace", fontSize: "26px", color: "#a5b4fc", fontStyle: "bold",
     }).setOrigin(0.5, 0);
 
     const tabs: { key: InventorySceneData["tab"]; label: string }[] = [
-      { key: "cards", label: "🃏 Skill Cards" },
-      { key: "badges", label: "🏅 Badges" },
-      { key: "stats", label: "📊 Stats" },
+      { key: "cards", label: t("inventory.tabCards") },
+      { key: "badges", label: t("inventory.tabBadges") },
+      { key: "stats", label: t("inventory.tabStats") },
     ];
     tabs.forEach((t, i) => {
       const x = cx + (i - 1) * 200;
@@ -53,7 +54,7 @@ export default class InventoryScene extends Phaser.Scene {
     else if (this.activeTab === "badges") this.renderBadges();
     else this.renderStats();
 
-    this.add.text(cx, height - 24, "ESC / I / B to close", {
+    this.add.text(cx, height - 24, t("inventory.closeHint"), {
       fontFamily: "monospace", fontSize: "12px", color: "#6b7280",
     }).setOrigin(0.5);
   }
@@ -64,7 +65,7 @@ export default class InventoryScene extends Phaser.Scene {
     const cx = this.scale.width / 2;
 
     if (cards.length === 0) {
-      this.add.text(cx, 200, "No Skill Cards yet. Visit a talk room!", {
+      this.add.text(cx, 200, t("inventory.noCards"), {
         fontFamily: "monospace", fontSize: "16px", color: "#9ca3af",
       }).setOrigin(0.5);
       return;
@@ -81,7 +82,7 @@ export default class InventoryScene extends Phaser.Scene {
       const x = startX + col * (cardW + gap);
       const y = startY + row * (cardH + gap);
       this.add.rectangle(x, y, cardW, cardH, 0x0b1021).setStrokeStyle(2, rarityColor[c.rarity]);
-      this.add.text(x, y - 40, c.rarity.toUpperCase(), {
+      this.add.text(x, y - 40, t(`rarity.${c.rarity}`).toUpperCase(), {
         fontFamily: "monospace", fontSize: "10px", color: "#" + rarityColor[c.rarity].toString(16).padStart(6, "0"),
       }).setOrigin(0.5);
       this.add.text(x, y - 10, c.name, {
@@ -93,9 +94,9 @@ export default class InventoryScene extends Phaser.Scene {
     });
 
     if (cards.length > 21) {
-      this.add.text(cx, this.scale.height - 60, `…and ${cards.length - 21} more`, {
-        fontFamily: "monospace", fontSize: "12px", color: "#9ca3af",
-      }).setOrigin(0.5);
+       this.add.text(cx, this.scale.height - 60, t("inventory.andMore", { count: cards.length - 21 }), {
+         fontFamily: "monospace", fontSize: "12px", color: "#9ca3af",
+       }).setOrigin(0.5);
     }
   }
 
@@ -106,7 +107,7 @@ export default class InventoryScene extends Phaser.Scene {
     const sponsors = this.registry.get("sponsors") as Sponsor[];
 
     if (badges.length === 0) {
-      this.add.text(cx, 200, "No badges yet. Ace sponsor quizzes to earn them!", {
+      this.add.text(cx, 200, t("inventory.noBadges"), {
         fontFamily: "monospace", fontSize: "16px", color: "#9ca3af",
       }).setOrigin(0.5);
     } else {
@@ -127,7 +128,7 @@ export default class InventoryScene extends Phaser.Scene {
 
     // Achievements panel
     const yStart = 180 + Math.ceil(Math.max(badges.length, 1) / 6) * 110 + 20;
-    this.add.text(cx, yStart, "🏆 Achievements", {
+    this.add.text(cx, yStart, t("inventory.achievementsTitle"), {
       fontFamily: "monospace", fontSize: "16px", color: "#fef3c7",
     }).setOrigin(0.5);
     Object.values(ACHIEVEMENTS).forEach((a, i) => {
@@ -135,7 +136,7 @@ export default class InventoryScene extends Phaser.Scene {
       const col = i % 3, row = Math.floor(i / 3);
       const x = cx - 300 + col * 300;
       const y = yStart + 30 + row * 24;
-      this.add.text(x, y, `${unlocked ? "✔" : "·"} ${a.label}`, {
+      this.add.text(x, y, `${unlocked ? "✔" : "·"} ${t(`achievements.${a.id}.label`)}`, {
         fontFamily: "monospace", fontSize: "12px", color: unlocked ? "#34d399" : "#4b5563",
       });
     });
@@ -148,14 +149,14 @@ export default class InventoryScene extends Phaser.Scene {
     const s = player.value;
     const cx = this.scale.width / 2;
     const lines = [
-      `Name:            ${s.name}`,
-      `Level:           ${s.level}`,
-      `XP:              ${s.xp}`,
-      `Points:          ${s.points}`,
-      `Skill Cards:     ${s.cards.length}`,
-      `Badges:          ${s.badges.length}`,
-      `Sponsors met:    ${s.visitedSponsors.length}`,
-      `Talks attended:  ${s.attendedTalks.length}`,
+      `${t("inventory.statsName")}${" ".repeat(Math.max(1, 17 - t("inventory.statsName").length))}${s.name}`,
+      `${t("inventory.statsLevel")}${" ".repeat(Math.max(1, 17 - t("inventory.statsLevel").length))}${s.level}`,
+      `${t("inventory.statsXp")}${" ".repeat(Math.max(1, 17 - t("inventory.statsXp").length))}${s.xp}`,
+      `${t("inventory.statsPoints")}${" ".repeat(Math.max(1, 17 - t("inventory.statsPoints").length))}${s.points}`,
+      `${t("inventory.statsCards")}${" ".repeat(Math.max(1, 17 - t("inventory.statsCards").length))}${s.cards.length}`,
+      `${t("inventory.statsBadges")}${" ".repeat(Math.max(1, 17 - t("inventory.statsBadges").length))}${s.badges.length}`,
+      `${t("inventory.statsSponsors")}${" ".repeat(Math.max(1, 17 - t("inventory.statsSponsors").length))}${s.visitedSponsors.length}`,
+      `${t("inventory.statsTalks")}${" ".repeat(Math.max(1, 17 - t("inventory.statsTalks").length))}${s.attendedTalks.length}`,
     ];
     this.add.text(cx, 220, lines.join("\n"), {
       fontFamily: "monospace", fontSize: "18px", color: "#e0e7ff", align: "left",

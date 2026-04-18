@@ -1,4 +1,5 @@
 import Phaser from "phaser";
+import "./i18n"; // initialize i18next before scenes
 import BootScene from "./scenes/BootScene";
 import PreloadScene from "./scenes/PreloadScene";
 import MainMenuScene from "./scenes/MainMenuScene";
@@ -8,6 +9,7 @@ import QuizScene from "./scenes/QuizScene";
 import TalkScene from "./scenes/TalkScene";
 import InventoryScene from "./scenes/InventoryScene";
 import GameOverScene from "./scenes/GameOverScene";
+import SettingsScene from "./scenes/SettingsScene";
 
 const config: Phaser.Types.Core.GameConfig = {
   type: Phaser.AUTO,
@@ -39,6 +41,7 @@ const config: Phaser.Types.Core.GameConfig = {
     TalkScene,
     InventoryScene,
     GameOverScene,
+    SettingsScene,
   ],
 };
 

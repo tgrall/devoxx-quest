@@ -1,0 +1,241 @@
+[
+  {
+    "category": "generic",
+    "questions": [
+      {
+        "q": "Que signifie « CI/CD » ?",
+        "choices": [
+          "Intégration continue / déploiement continu",
+          "Code dedans / code terminé",
+          "Infrastructure centrale / tableau de bord central",
+          "Image de cluster / directive de conteneur"
+        ],
+        "answer": 0,
+        "xp": 15
+      },
+      {
+        "q": "Quel code de statut HTTP signifie « I'm a teapot » ?",
+        "choices": [
+          "200",
+          "404",
+          "418",
+          "503"
+        ],
+        "answer": 2,
+        "xp": 10
+      },
+      {
+        "q": "Que signifie « JWT » ?",
+        "choices": [
+          "Java Web Toolkit",
+          "JSON Web Token",
+          "Just Web Transport",
+          "JavaScript Web Type"
+        ],
+        "answer": 1,
+        "xp": 10
+      },
+      {
+        "q": "Quelle structure de données offre une recherche par clé en temps moyen O(1) ?",
+        "choices": [
+          "Liste chaînée",
+          "Tableau",
+          "Table de hachage",
+          "Arbre binaire"
+        ],
+        "answer": 2,
+        "xp": 10
+      },
+      {
+        "q": "Dans Git, quelle commande crée une nouvelle branche et s’y positionne ?",
+        "choices": [
+          "git branch -new",
+          "git checkout -b",
+          "git switch --create-only",
+          "git new-branch"
+        ],
+        "answer": 1,
+        "xp": 10
+      },
+      {
+        "q": "Quel est le port par défaut pour HTTPS ?",
+        "choices": [
+          "80",
+          "22",
+          "443",
+          "8080"
+        ],
+        "answer": 2,
+        "xp": 8
+      },
+      {
+        "q": "À quel principe correspond le « D » de SOLID ?",
+        "choices": [
+          "Décorateur",
+          "Inversion de dépendance",
+          "Intégrité des données",
+          "Délégation"
+        ],
+        "answer": 1,
+        "xp": 12
+      },
+      {
+        "q": "Qu’est-ce que l’idempotence dans les API REST ?",
+        "choices": [
+          "La requête doit être authentifiée",
+          "Plusieurs requêtes identiques ont le même effet qu’une seule",
+          "La réponse est mise en cache pour toujours",
+          "La requête est traitée de façon asynchrone"
+        ],
+        "answer": 1,
+        "xp": 15
+      },
+      {
+        "q": "Quel outil est une plateforme d’orchestration de conteneurs ?",
+        "choices": [
+          "Kubernetes",
+          "Jenkins",
+          "Prometheus",
+          "Terraform"
+        ],
+        "answer": 0,
+        "xp": 10
+      },
+      {
+        "q": "Quelle est la complexité Big-O d’une recherche binaire dans un tableau trié ?",
+        "choices": [
+          "O(n)",
+          "O(log n)",
+          "O(n log n)",
+          "O(1)"
+        ],
+        "answer": 1,
+        "xp": 10
+      },
+      {
+        "q": "Quel langage s’exécute nativement dans le navigateur ?",
+        "choices": [
+          "Python",
+          "Ruby",
+          "JavaScript",
+          "Go"
+        ],
+        "answer": 2,
+        "xp": 8
+      },
+      {
+        "q": "Que signifie « ACID » dans les bases de données ?",
+        "choices": [
+          "Atomicité, Cohérence, Isolation, Durabilité",
+          "Asynchrone, Mise en cache, Immuable, Distribué",
+          "Atomique, Concurrent, Indexé, Dynamique",
+          "Ressource, Commit, Id, Donnée"
+        ],
+        "answer": 0,
+        "xp": 12
+      }
+    ]
+  },
+  {
+    "sponsorId": "redis",
+    "questions": [
+      {
+        "q": "Redis est principalement quel type de base de données ?",
+        "choices": [
+          "SQL relationnelle",
+          "Base clé-valeur en mémoire",
+          "Base documentaire",
+          "Base de données graphe"
+        ],
+        "answer": 1,
+        "xp": 20
+      },
+      {
+        "q": "Quel type de données Redis convient le mieux à un classement ?",
+        "choices": [
+          "String",
+          "Hash",
+          "Sorted Set",
+          "List"
+        ],
+        "answer": 2,
+        "xp": 20
+      }
+    ]
+  },
+  {
+    "sponsorId": "docker",
+    "questions": [
+      {
+        "q": "Quel fichier définit la construction d’une image Docker ?",
+        "choices": [
+          "docker.yml",
+          "Dockerfile",
+          "compose.json",
+          "image.conf"
+        ],
+        "answer": 1,
+        "xp": 20
+      },
+      {
+        "q": "Quelle commande liste les conteneurs en cours d’exécution ?",
+        "choices": [
+          "docker list",
+          "docker ps",
+          "docker show",
+          "docker run"
+        ],
+        "answer": 1,
+        "xp": 15
+      }
+    ]
+  },
+  {
+    "sponsorId": "auth0",
+    "questions": [
+      {
+        "q": "OAuth2 + OIDC : qu’ajoute OIDC par rapport à OAuth2 ?",
+        "choices": [
+          "Autorisation",
+          "Authentification / identité",
+          "Chiffrement",
+          "Limitation de débit"
+        ],
+        "answer": 1,
+        "xp": 20
+      }
+    ]
+  },
+  {
+    "sponsorId": "microsoft",
+    "questions": [
+      {
+        "q": "Azure Functions est un exemple de quel modèle cloud ?",
+        "choices": [
+          "IaaS",
+          "PaaS",
+          "SaaS",
+          "FaaS / Serverless"
+        ],
+        "answer": 3,
+        "xp": 20
+      }
+    ]
+  },
+  {
+    "sponsorId": "sonarsource",
+    "questions": [
+      {
+        "q": "Qu’analyse principalement SonarQube ?",
+        "choices": [
+          "Les performances à l’exécution",
+          "La qualité et la sécurité du code",
+          "Le trafic réseau",
+          "Les pixels de l’interface"
+        ],
+        "answer": 1,
+        "xp": 20
+      }
+    ]
+  }
+]

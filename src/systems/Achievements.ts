@@ -1,17 +1,26 @@
 import type { PlayerStateStore } from "./PlayerState";
 import type { Sponsor, Talk } from "../types";
+import { t } from "../i18n";
 
 export const ACHIEVEMENTS = {
-  FIRST_STEPS: { id: "first-steps", label: "First Steps", description: "Visit your first sponsor." },
-  FIRST_CARD:  { id: "first-card",  label: "Card Collector",  description: "Capture your first Skill Card." },
-  SPONSOR_5:   { id: "sponsor-5",   label: "Networker",       description: "Visit 5 sponsors." },
-  SPONSOR_ALL: { id: "sponsor-all", label: "Lobby Legend",    description: "Visit every sponsor." },
-  CARDS_10:    { id: "cards-10",    label: "Talk Junkie",     description: "Collect 10 Skill Cards." },
-  LEGENDARY:   { id: "legendary",   label: "Mythic Knowledge",description: "Capture a legendary Skill Card." },
-  LEVEL_5:     { id: "level-5",     label: "Rising Star",     description: "Reach level 5." },
-  LEVEL_10:    { id: "level-10",    label: "Seasoned Dev",    description: "Reach level 10." },
-  POLYGLOT:    { id: "polyglot",    label: "Polyglot",        description: "Collect cards from 5 different tracks." },
+  FIRST_STEPS: { id: "first-steps" },
+  FIRST_CARD:  { id: "first-card" },
+  SPONSOR_5:   { id: "sponsor-5" },
+  SPONSOR_ALL: { id: "sponsor-all" },
+  CARDS_10:    { id: "cards-10" },
+  LEGENDARY:   { id: "legendary" },
+  LEVEL_5:     { id: "level-5" },
+  LEVEL_10:    { id: "level-10" },
+  POLYGLOT:    { id: "polyglot" },
 };
+
+export function achievementLabel(id: string): string {
+  return t(`achievements.${id}.label`);
+}
+
+export function achievementDescription(id: string): string {
+  return t(`achievements.${id}.description`);
+}
 
 export function evaluateAchievements(
   player: PlayerStateStore,
