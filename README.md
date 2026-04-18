@@ -1,6 +1,6 @@
 # Devoxx Quest
 
-![screenshot](public/screenshot.svg)
+![screenshot](doc/screenshot-1200x630.png)
 
 A top-down, Pokémon-like 2D quest game set at **Devoxx France 2026**. Play a developer visiting the conference: walk the venue, talk to sponsor NPCs to answer mini-quizzes and earn badges, and enter talk rooms to "capture" Skill Cards. Level up by gaining experience and collecting skills.
 
