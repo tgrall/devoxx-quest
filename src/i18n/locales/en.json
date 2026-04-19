@@ -66,11 +66,12 @@
   "gameOver": {
     "leaderboardTitle": "🏆 LEADERBOARD",
     "runComplete": "🎉 RUN COMPLETE",
-    "finalStats": "{{name}} — Level {{level}} — {{xp}} XP — {{cards}} cards — {{badges}} badges",
+    "finalStats": "{{name}} — Level {{level}} — {{xp}} XP — {{points}} pts — {{cards}} cards — {{badges}} badges",
     "top10": "TOP 10",
-    "columnHeaders": "RANK  NAME                LEVEL   XP      CARDS   BADGES",
+    "columnHeaders": "RANK  NAME                LEVEL   XP      PTS     SCORE   CARDS   BADGES",
     "noRuns": "No runs yet. Be the first!",
-    "mainMenu": "▶  Main Menu"
+    "mainMenu": "▶  Main Menu",
+    "scoringExplanation": "Score = XP + Points  ·  XP: attend talks & answer quizzes  ·  Points: 10 per correct quiz answer"
   },
   "achievements": {
     "first-steps": { "label": "First Steps", "description": "Visit your first sponsor." },

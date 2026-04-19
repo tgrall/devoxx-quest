@@ -66,11 +66,12 @@
   "gameOver": {
     "leaderboardTitle": "🏆 CLASSEMENT",
     "runComplete": "🎉 PARTIE TERMINÉE",
-    "finalStats": "{{name}} — Niveau {{level}} — {{xp}} XP — {{cards}} cartes — {{badges}} badges",
+    "finalStats": "{{name}} — Niveau {{level}} — {{xp}} XP — {{points}} pts — {{cards}} cartes — {{badges}} badges",
     "top10": "TOP 10",
-    "columnHeaders": "RANG  NOM                 NIVEAU  XP      CARTES  BADGES",
+    "columnHeaders": "RANG  NOM                 NIVEAU  XP      PTS     SCORE   CARTES  BADGES",
     "noRuns": "Aucune partie. Soyez le premier !",
-    "mainMenu": "▶  Menu Principal"
+    "mainMenu": "▶  Menu Principal",
+    "scoringExplanation": "Score = XP + Points  ·  XP : talks & quiz  ·  Points : 10 par bonne réponse au quiz"
   },
   "achievements": {
     "first-steps": { "label": "Premiers Pas", "description": "Visitez votre premier sponsor." },

@@ -24,7 +24,7 @@ export const Leaderboard = {
       badges: state.badges.length,
       date: Date.now(),
     });
-    entries.sort((a, b) => b.xp - a.xp);
+    entries.sort((a, b) => (b.xp + (b.points || 0)) - (a.xp + (a.points || 0)));
     const trimmed = entries.slice(0, MAX_ENTRIES);
     try {
       localStorage.setItem(SaveSystem.leaderboardKey(), JSON.stringify(trimmed));
