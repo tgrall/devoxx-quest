@@ -1,14 +1,20 @@
 import Phaser from "phaser";
 import sponsorsJson from "../data/sponsors.json";
-import talksJson from "../data/talks.json";
 import enQuizzes from "../i18n/locales/en-quiz.json";
 import frQuizzes from "../i18n/locales/fr-quiz.json";
+import enTalks from "../i18n/locales/en-talks.json";
+import frTalks from "../i18n/locales/fr-talks.json";
 import type { QuizBundle, Sponsor, Talk } from "../types";
 import { currentLanguage, onLanguageChanged } from "../i18n";
 
 const quizzesByLang: Record<string, QuizBundle[]> = {
   en: enQuizzes as QuizBundle[],
   fr: frQuizzes as QuizBundle[],
+};
+
+const talksByLang: Record<string, Talk[]> = {
+  en: enTalks as Talk[],
+  fr: frTalks as Talk[],
 };
 
 export default class PreloadScene extends Phaser.Scene {
@@ -18,17 +24,18 @@ export default class PreloadScene extends Phaser.Scene {
 
   create() {
     const sponsors = sponsorsJson as Sponsor[];
-    const talks = talksJson as Talk[];
     const lang = currentLanguage();
     const quizzes = quizzesByLang[lang] || quizzesByLang.en;
+    const talks = talksByLang[lang] || talksByLang.en;
 
     this.registry.set("sponsors", sponsors);
     this.registry.set("talks", talks);
     this.registry.set("quizzes", quizzes);
 
-    // Update quizzes when language changes
+    // Update talks and quizzes when language changes
     onLanguageChanged((lng: string) => {
       this.registry.set("quizzes", quizzesByLang[lng] || quizzesByLang.en);
+      this.registry.set("talks", talksByLang[lng] || talksByLang.en);
     });
 
     this.scene.start("MainMenuScene");
