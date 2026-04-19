@@ -90,6 +90,14 @@ export default class MainMenuScene extends Phaser.Scene {
         color: "#4b5563",
       })
       .setOrigin(0.5);
+
+    this.add
+      .text(cx, height - 6, `v${__APP_VERSION__}`, {
+        fontFamily: "monospace",
+        fontSize: "9px",
+        color: "#374151",
+      })
+      .setOrigin(0.5);
   }
 
   private makeButton(x: number, y: number, label: string, onClick: () => void) {

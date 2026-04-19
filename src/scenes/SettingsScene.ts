@@ -152,6 +152,10 @@ export default class SettingsScene extends Phaser.Scene {
 
     // --- Back ---
     this.makeButton(cx, height - 60, t("settings.back"), () => this.goBack());
+
+    this.add.text(cx, height - 16, `v${__APP_VERSION__}`, {
+      fontFamily: "monospace", fontSize: "9px", color: "#374151",
+    }).setOrigin(0.5);
   }
 
   private goBack() {
