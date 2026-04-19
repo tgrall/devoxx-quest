@@ -227,6 +227,16 @@ export default class VenueScene extends Phaser.Scene {
     this.scene.pause();
   }
 
+  /** Pause gameplay from an external scene (e.g., HudScene opening Settings). */
+  pauseGameplay() {
+    this.paused = true;
+  }
+
+  /** Resume gameplay from an external scene after settings are closed. */
+  resumeGameplay() {
+    this.paused = false;
+  }
+
   private openMenu() {
     // ESC returns to main menu but keeps save.
     this.scene.stop("HudScene");

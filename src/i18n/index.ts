@@ -36,7 +36,7 @@ export function currentLanguage(): string {
 
 /**
  * Change the active language. Persists to localStorage.
- * Call the returned value or listen to game.events "i18n:changed" in scenes.
+ * Listen for changes with `onLanguageChanged()` / `offLanguageChanged()` in scenes.
  */
 export async function changeLanguage(lng: string): Promise<void> {
   await i18next.changeLanguage(lng);

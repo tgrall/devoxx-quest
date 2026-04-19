@@ -1,9 +1,10 @@
 import Phaser from "phaser";
 import { offLanguageChanged, onLanguageChanged, t } from "../i18n";
-import { saveMutedPref } from "./SettingsScene";
+import { saveMutedPref } from "../systems/prefs";
 import type { PlayerStateStore } from "../systems/PlayerState";
 import { PLAYER_EVENTS, xpProgressToNextLevel } from "../systems/PlayerState";
 import { Sfx } from "../systems/Sfx";
+import type VenueScene from "./VenueScene";
 
 export default class HudScene extends Phaser.Scene {
   private levelText!: Phaser.GameObjects.Text;
@@ -44,17 +45,17 @@ export default class HudScene extends Phaser.Scene {
     gearBtn.on("pointerover", () => gearBtn.setColor("#a5b4fc"));
     gearBtn.on("pointerout", () => gearBtn.setColor("#6b7280"));
     gearBtn.on("pointerdown", () => {
-      const venueScene = this.scene.get("VenueScene");
+      const venueScene = this.scene.get("VenueScene") as VenueScene | null;
       if (venueScene && venueScene.scene.isActive()) {
-        (venueScene as any).paused = true;
+        venueScene.pauseGameplay();
         venueScene.scene.pause();
       }
       this.scene.launch("SettingsScene", {
         returnScene: "MainMenuScene",
         onDone: () => {
-          const vs = this.scene.get("VenueScene");
+          const vs = this.scene.get("VenueScene") as VenueScene | null;
           if (vs && vs.scene.isPaused()) {
-            (vs as any).paused = false;
+            vs.resumeGameplay();
             vs.scene.resume();
           }
         }

@@ -1,5 +1,5 @@
 // Tiny WebAudio-based SFX: no assets, CC0 beeps.
-import { loadMutedPref, saveMutedPref } from "../scenes/SettingsScene";
+import { loadMutedPref } from "./prefs";
 
 let ctx: AudioContext | null = null;
 let muted = loadMutedPref();

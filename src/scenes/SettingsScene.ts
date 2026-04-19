@@ -4,22 +4,12 @@ import { Sfx } from "../systems/Sfx";
 import { SaveSystem } from "../systems/SaveSystem";
 import { Leaderboard } from "../systems/Leaderboard";
 import type { PlayerStateStore } from "../systems/PlayerState";
+import {
+  loadMutedPref, saveMutedPref,
+  loadDebugPref, saveDebugPref,
+} from "../systems/prefs";
 
-const MUTED_KEY = "devoxx-quest:muted";
-const DEBUG_KEY = "devoxx-quest:debug";
-
-export function loadMutedPref(): boolean {
-  try { return localStorage.getItem(MUTED_KEY) === "1"; } catch { return false; }
-}
-export function saveMutedPref(v: boolean): void {
-  try { localStorage.setItem(MUTED_KEY, v ? "1" : "0"); } catch { /* noop */ }
-}
-export function loadDebugPref(): boolean {
-  try { return localStorage.getItem(DEBUG_KEY) === "1"; } catch { return false; }
-}
-export function saveDebugPref(v: boolean): void {
-  try { localStorage.setItem(DEBUG_KEY, v ? "1" : "0"); } catch { /* noop */ }
-}
+export { loadMutedPref, saveMutedPref, loadDebugPref, saveDebugPref };
 
 interface SettingsData {
   returnScene: string;
@@ -41,6 +31,15 @@ export default class SettingsScene extends Phaser.Scene {
   create() {
     this.langHandler = () => this.refreshUI();
     onLanguageChanged(this.langHandler);
+
+    // Register ESC once; re-add after each use so it works after goBack→re-open
+    const registerEsc = () => {
+      const escKey = this.input.keyboard?.addKey("ESC");
+      escKey?.once("down", () => { this.goBack(); });
+    };
+    registerEsc();
+    this.events.on(Phaser.Scenes.Events.CREATE, registerEsc);
+
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       offLanguageChanged(this.langHandler);
     });
@@ -48,7 +47,7 @@ export default class SettingsScene extends Phaser.Scene {
   }
 
   private refreshUI() {
-    this.children.removeAll();
+    this.children.removeAll(true);
     const { width, height } = this.scale;
     this.add.rectangle(0, 0, width, height, 0x0b1021).setOrigin(0);
 
@@ -153,10 +152,6 @@ export default class SettingsScene extends Phaser.Scene {
 
     // --- Back ---
     this.makeButton(cx, height - 60, t("settings.back"), () => this.goBack());
-
-    // ESC to close
-    const escKey = this.input.keyboard?.addKey("ESC");
-    escKey?.once("down", () => this.goBack());
   }
 
   private goBack() {

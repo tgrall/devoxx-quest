@@ -5,7 +5,7 @@ import frQuizzes from "../i18n/locales/fr-quiz.json";
 import enTalks from "../i18n/locales/en-talks.json";
 import frTalks from "../i18n/locales/fr-talks.json";
 import type { QuizBundle, Sponsor, Talk } from "../types";
-import { currentLanguage, onLanguageChanged } from "../i18n";
+import { currentLanguage, onLanguageChanged, offLanguageChanged } from "../i18n";
 
 const quizzesByLang: Record<string, QuizBundle[]> = {
   en: enQuizzes as QuizBundle[],
@@ -32,11 +32,13 @@ export default class PreloadScene extends Phaser.Scene {
     this.registry.set("talks", talks);
     this.registry.set("quizzes", quizzes);
 
-    // Update talks and quizzes when language changes
-    onLanguageChanged((lng: string) => {
+    // Update talks and quizzes when language changes; clean up on shutdown
+    const langCb = (lng: string) => {
       this.registry.set("quizzes", quizzesByLang[lng] || quizzesByLang.en);
       this.registry.set("talks", talksByLang[lng] || talksByLang.en);
-    });
+    };
+    onLanguageChanged(langCb);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => offLanguageChanged(langCb));
 
     this.scene.start("MainMenuScene");
   }
