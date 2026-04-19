@@ -13,6 +13,7 @@ export default class HudScene extends Phaser.Scene {
   private pointsText!: Phaser.GameObjects.Text;
   private cardsText!: Phaser.GameObjects.Text;
   private badgesText!: Phaser.GameObjects.Text;
+  private talksText!: Phaser.GameObjects.Text;
   private hintsText!: Phaser.GameObjects.Text;
   private toastContainer!: Phaser.GameObjects.Container;
 
@@ -36,8 +37,9 @@ export default class HudScene extends Phaser.Scene {
     this.xpBarFg = this.add.rectangle(120, 18, 0, 10, 0x22d3ee).setOrigin(0, 0.5);
 
     this.pointsText = this.add.text(380, 10, "", { fontFamily: "monospace", fontSize: "14px", color: "#fde68a" });
-    this.cardsText = this.add.text(480, 10, "", { fontFamily: "monospace", fontSize: "14px", color: "#c084fc" });
-    this.badgesText = this.add.text(580, 10, "", { fontFamily: "monospace", fontSize: "14px", color: "#34d399" });
+    this.cardsText = this.add.text(460, 10, "", { fontFamily: "monospace", fontSize: "14px", color: "#c084fc" });
+    this.badgesText = this.add.text(540, 10, "", { fontFamily: "monospace", fontSize: "14px", color: "#34d399" });
+    this.talksText = this.add.text(630, 10, "", { fontFamily: "monospace", fontSize: "14px", color: "#6ee7b7" });
 
     const gearBtn = this.add.text(this.scale.width - 220, 10, "⚙", {
       fontFamily: "monospace", fontSize: "16px", color: "#6b7280",
@@ -97,6 +99,8 @@ export default class HudScene extends Phaser.Scene {
 
   private refresh() {
     const player = this.registry.get("player") as PlayerStateStore;
+    const talks = this.registry.get("talks") as { id: string }[] | undefined;
+    const totalTalks = talks?.length ?? 0;
     const s = player.value;
     const prog = xpProgressToNextLevel(s);
     this.levelText.setText(t("hud.level", { name: s.name, level: s.level }));
@@ -104,6 +108,7 @@ export default class HudScene extends Phaser.Scene {
     this.pointsText.setText(t("hud.points", { points: s.points }));
     this.cardsText.setText(t("hud.cards", { count: s.cards.length }));
     this.badgesText.setText(t("hud.badges", { count: s.badges.length }));
+    this.talksText.setText(t("hud.talks", { count: s.attendedTalks.length, total: totalTalks }));
   }
 
   private showToast(msg: string) {

@@ -59,7 +59,8 @@ export default class GameOverScene extends Phaser.Scene {
       entries.forEach((e, i) => {
         const pts = e.points || 0;
         const score = e.xp + pts;
-        const line = `${String(i + 1).padStart(2, " ")}.   ${e.name.padEnd(18).slice(0, 18)}  ${String(e.level).padEnd(6)}  ${String(e.xp).padEnd(6)}  ${String(pts).padEnd(6)}  ${String(score).padEnd(6)}  ${String(e.cards).padEnd(6)}  ${e.badges}`;
+        const talks = e.talks ?? 0;
+        const line = `${String(i + 1).padStart(2, " ")}.   ${e.name.padEnd(18).slice(0, 18)}  ${String(e.level).padEnd(6)}  ${String(e.xp).padEnd(6)}  ${String(pts).padEnd(6)}  ${String(score).padEnd(6)}  ${String(e.cards).padEnd(6)}  ${String(e.badges).padEnd(6)}  ${talks}`;
         this.add.text(cx - 320, 240 + i * 22, line, {
           fontFamily: "monospace", fontSize: "14px", color: i === 0 ? "#fde68a" : "#e0e7ff",
         });

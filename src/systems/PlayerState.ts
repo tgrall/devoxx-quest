@@ -1,6 +1,7 @@
 import Phaser from "phaser";
 import type { Badge, PlayerState, SkillCard, Sponsor, Talk } from "../types";
 import { t } from "../i18n";
+import { Leaderboard } from "./Leaderboard";
 import { SaveSystem } from "./SaveSystem";
 
 export const PLAYER_EVENTS = {
@@ -33,6 +34,7 @@ export function createNewPlayer(name: string): PlayerState {
     badges: [],
     visitedSponsors: [],
     attendedTalks: [],
+    answeredQuestions: [],
     achievements: {},
     createdAt: now,
     updatedAt: now,
@@ -45,6 +47,8 @@ export class PlayerStateStore {
 
   constructor(state: PlayerState) {
     this.state = state;
+    // Defensive init for saves created before answeredQuestions was added
+    if (!this.state.answeredQuestions) this.state.answeredQuestions = [];
   }
 
   get value(): Readonly<PlayerState> {
@@ -55,6 +59,7 @@ export class PlayerStateStore {
     const prevLevel = this.state.level;
     this.state.level = levelForXp(this.state.xp);
     SaveSystem.save(this.state);
+    Leaderboard.submit(this.state);
     this.events.emit(PLAYER_EVENTS.CHANGE, this.state);
     if (this.state.level > prevLevel) {
       this.events.emit(PLAYER_EVENTS.LEVEL_UP, this.state.level);
@@ -104,6 +109,13 @@ export class PlayerStateStore {
       legendary: "🟡",
     };
     this.commit({ toast: t("toasts.cardAcquired", { emoji: rarityEmoji[card.rarity], name: card.name, xp: card.xp }) });
+  }
+
+  markQuestionCorrect(questionText: string) {
+    if (!this.state.answeredQuestions.includes(questionText)) {
+      this.state.answeredQuestions.push(questionText);
+      this.commit();
+    }
   }
 
   unlockAchievement(a: { id: string }) {

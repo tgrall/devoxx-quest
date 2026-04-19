@@ -17,6 +17,7 @@
     "points": "⭐ {{points}}",
     "cards": "🃏 {{count}}",
     "badges": "🏅 {{count}}",
+    "talks": "🎤 {{count}}/{{total}}",
     "controlHints": "I inv • B badges • M mute • ESC menu",
     "muted": "🔇 Muted",
     "soundOn": "🔊 Sound on"
@@ -31,7 +32,7 @@
     "sponsorHeader": "💼 {{name}}",
     "progress": "Tier: {{tier}}  ·  Question {{current}}/{{total}}",
     "noQuiz": "No quiz available.",
-    "instructions": "Click or press 1–4 to answer  •  ESC to skip",
+    "instructions": "Click or press A–D / 1–4 to answer  •  ESC to skip",
     "complete": "Quiz complete!",
     "results": "Correct: {{correct}}/{{total}}  ·  +{{xp}} XP  ·  +{{pts}} pts",
     "pressContinue": "Press SPACE to continue"
@@ -40,6 +41,7 @@
     "attending": "🎤 Attending a talk…",
     "with": "with {{speakers}}",
     "absorbing": "Absorbing knowledge…",
+    "allAttended": "✅ You've attended all talks in this room!",
     "skillCard": "SKILL CARD",
     "xpAmount": "+{{xp}} XP",
     "pressContinue": "Press SPACE to continue"
@@ -68,7 +70,7 @@
     "runComplete": "🎉 RUN COMPLETE",
     "finalStats": "{{name}} — Level {{level}} — {{xp}} XP — {{points}} pts — {{cards}} cards — {{badges}} badges",
     "top10": "TOP 10",
-    "columnHeaders": "RANK  NAME                LEVEL   XP      PTS     SCORE   CARDS   BADGES",
+    "columnHeaders": "RANK  NAME                LEVEL   XP      PTS     SCORE   CARDS   BADGES  TALKS",
     "noRuns": "No runs yet. Be the first!",
     "mainMenu": "▶  Main Menu",
     "scoringExplanation": "Score = XP + Points  ·  XP: attend talks & answer quizzes  ·  Points: 10 per correct quiz answer"
