@@ -1,6 +1,7 @@
 import i18next from "i18next";
 import en from "./locales/en.json";
 import fr from "./locales/fr.json";
+import it from "./locales/it.json";
 
 const LANG_KEY = "devoxx-quest:lang";
 
@@ -8,10 +9,11 @@ const LANG_KEY = "devoxx-quest:lang";
 function detectLanguage(): string {
   try {
     const stored = localStorage.getItem(LANG_KEY);
-    if (stored && (stored === "en" || stored === "fr")) return stored;
+    if (stored && (stored === "en" || stored === "fr" || stored === "it")) return stored;
   } catch { /* noop */ }
   const nav = navigator.language?.slice(0, 2);
   if (nav === "fr") return "fr";
+  if (nav === "it") return "it";
   return "en";
 }
 
@@ -23,6 +25,7 @@ i18next.init({
   resources: {
     en: { translation: en },
     fr: { translation: fr },
+    it: { translation: it },
   },
 });
 
