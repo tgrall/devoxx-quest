@@ -1,6 +1,8 @@
 // Tiny WebAudio-based SFX: no assets, CC0 beeps.
+import { loadMutedPref } from "./prefs";
+
 let ctx: AudioContext | null = null;
-let muted = false;
+let muted = loadMutedPref();
 
 function getCtx(): AudioContext | null {
   if (muted) return null;

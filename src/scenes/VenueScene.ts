@@ -1,4 +1,5 @@
 import Phaser from "phaser";
+import { t } from "../i18n";
 import type { PlayerStateStore } from "../systems/PlayerState";
 import type { QuizBundle, Sponsor, Talk } from "../types";
 import { evaluateAchievements } from "../systems/Achievements";
@@ -130,7 +131,7 @@ export default class VenueScene extends Phaser.Scene {
     this.scene.launch("HudScene");
 
     // Welcome toast
-    this.playerStore.emitToast(`Welcome to Devoxx France 2026, ${this.playerStore.value.name}!`);
+    this.playerStore.emitToast(t("venue.welcome", { name: this.playerStore.value.name }));
   }
 
   update() {
@@ -166,9 +167,9 @@ export default class VenueScene extends Phaser.Scene {
     const nearTalk = this.nearestTalkZone();
 
     if (nearSponsor) {
-      this.showHint(`[SPACE] Talk to ${nearSponsor.sponsor.name}`, nearSponsor.sprite.x, nearSponsor.sprite.y - 28);
+      this.showHint(t("venue.talkToSponsor", { name: nearSponsor.sponsor.name }), nearSponsor.sprite.x, nearSponsor.sprite.y - 28);
     } else if (nearTalk) {
-      this.showHint(`[SPACE] Attend a talk in ${nearTalk.roomName}`, nearTalk.zone.x, nearTalk.zone.y - 40);
+      this.showHint(t("venue.attendTalk", { name: nearTalk.roomName }), nearTalk.zone.x, nearTalk.zone.y - 40);
     } else {
       this.hint.setVisible(false);
     }
@@ -224,6 +225,16 @@ export default class VenueScene extends Phaser.Scene {
     Sfx.click();
     this.scene.launch("InventoryScene", { tab, onDone: () => this.resume() });
     this.scene.pause();
+  }
+
+  /** Pause gameplay from an external scene (e.g., HudScene opening Settings). */
+  pauseGameplay() {
+    this.paused = true;
+  }
+
+  /** Resume gameplay from an external scene after settings are closed. */
+  resumeGameplay() {
+    this.paused = false;
   }
 
   private openMenu() {
@@ -299,7 +310,7 @@ export default class VenueScene extends Phaser.Scene {
     rect.setStrokeStyle(2, 0x10b981, 0.8);
 
     const label = this.add
-      .text(x + w / 2, y - 8, `🎤 ${roomName}  (${talks.length} talks)`, {
+      .text(x + w / 2, y - 8, t("venue.talkRoomLabel", { room: roomName, count: talks.length }), {
         fontFamily: "monospace",
         fontSize: "13px",
         color: "#d1fae5",

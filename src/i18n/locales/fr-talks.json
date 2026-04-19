@@ -1,0 +1,2315 @@
+[
+  {
+    "id": "1151",
+    "title": "L’IA au service du bien commun : Agir avec raison dans l'incertain",
+    "track": "AI & Agentic Systems",
+    "format": "Keynote",
+    "speakers": [],
+    "room": "TBA 3",
+    "day": "wednesday"
+  },
+  {
+    "id": "1156",
+    "title": "Les échecs à l’ère de l’intelligence artificielle",
+    "track": "People & Culture",
+    "format": "Keynote",
+    "speakers": [],
+    "room": "TBA 3",
+    "day": "wednesday"
+  },
+  {
+    "id": "1780",
+    "title": "Vous pensiez que la dette technique était le pire? Voici la dette de conception!",
+    "track": "Development Practices",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 3",
+    "day": "wednesday"
+  },
+  {
+    "id": "1775",
+    "title": "2 ans après, les devs n'ont pas disparu : du coup l'IA ca sert à rien ?",
+    "track": "AI & Agentic Systems",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 4",
+    "day": "wednesday"
+  },
+  {
+    "id": "1777",
+    "title": "ReBAC à l'échelle : sauvons le p99",
+    "track": "Architecture",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 5",
+    "day": "wednesday"
+  },
+  {
+    "id": "1781",
+    "title": "Bootiful Spring Boot 4!",
+    "track": "Server-side & Cloud Platforms",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 6",
+    "day": "wednesday"
+  },
+  {
+    "id": "1784",
+    "title": "Mesurer l’immesurable : Comment évaluer les systèmes à base d’IA générative ? ",
+    "track": "AI & Agentic Systems",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 7",
+    "day": "wednesday"
+  },
+  {
+    "id": "1776",
+    "title": "G1, ZGC, Shenandoah, ... avec tous ces GCs dans Java, je choisis lequel ?",
+    "track": "Java & Languages",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 8",
+    "day": "wednesday"
+  },
+  {
+    "id": "1778",
+    "title": " Neurodiversité & Tech : vos “profils atypiques” sont votre plus grande force",
+    "track": "People & Culture",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 9",
+    "day": "wednesday"
+  },
+  {
+    "id": "1783",
+    "title": "Sous le capot d’une base de données analytique",
+    "track": "Data & Analytics",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 10",
+    "day": "wednesday"
+  },
+  {
+    "id": "2404",
+    "title": "🤖 Apprendre à notre IA à ... apprendre 🧠  ",
+    "track": "AI & Agentic Systems",
+    "format": "2H Deep Dive",
+    "speakers": [],
+    "room": "TBA 11",
+    "day": "wednesday"
+  },
+  {
+    "id": "2406",
+    "title": "IA & jeux vidéo, des origines à nos jours : a (neural) link to the past",
+    "track": "AI & Agentic Systems",
+    "format": "2H Deep Dive",
+    "speakers": [],
+    "room": "TBA 12",
+    "day": "wednesday"
+  },
+  {
+    "id": "12902",
+    "title": "Charmer les dragons : pitcher son produit comme un héros",
+    "track": "People & Culture",
+    "format": "2H Hands-on Lab",
+    "speakers": [],
+    "room": "TBA 13",
+    "day": "wednesday"
+  },
+  {
+    "id": "12901",
+    "title": "Créez votre premier microservices en Rust",
+    "track": "Java & Languages",
+    "format": "2H Hands-on Lab",
+    "speakers": [],
+    "room": "TBA 14",
+    "day": "wednesday"
+  },
+  {
+    "id": "12903",
+    "title": "Shall we play a Game? LLM Security in Practice",
+    "track": "Security & Privacy",
+    "format": "2H Hands-on Lab",
+    "speakers": [],
+    "room": "TBA 15",
+    "day": "wednesday"
+  },
+  {
+    "id": "12904",
+    "title": "Quand l’accessibilité rencontre le Mob : pratiquer, tester, corriger ensemble",
+    "track": "Front-end & UX",
+    "format": "2H Hands-on Lab",
+    "speakers": [],
+    "room": "TBA 16",
+    "day": "wednesday"
+  },
+  {
+    "id": "1788",
+    "title": "Another World, une belle leçon d’architecture logicielle",
+    "track": "Architecture",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 3",
+    "day": "wednesday"
+  },
+  {
+    "id": "1794",
+    "title": "MCP en pratique : une application pour tout comprendre",
+    "track": "AI & Agentic Systems",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 4",
+    "day": "wednesday"
+  },
+  {
+    "id": "1786",
+    "title": "TamboUI : making 2026 the Year of Java in the Terminal",
+    "track": "Java & Languages",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 5",
+    "day": "wednesday"
+  },
+  {
+    "id": "1791",
+    "title": "Dev agentique : Stitch et Jules dans l’Antigravité de la constellation Gemini",
+    "track": "AI & Agentic Systems",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 6",
+    "day": "wednesday"
+  },
+  {
+    "id": "1793",
+    "title": "Production Troubleshooting : boostez vos skills, une étude de cas",
+    "track": "Server-side & Cloud Platforms",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 7",
+    "day": "wednesday"
+  },
+  {
+    "id": "1785",
+    "title": "The evolution of Software engineering ",
+    "track": "AI & Agentic Systems",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 8",
+    "day": "wednesday"
+  },
+  {
+    "id": "1790",
+    "title": "Gouvernance partagée & équipe IT : ce qu’on a gardé, abandonné et appris",
+    "track": "People & Culture",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 9",
+    "day": "wednesday"
+  },
+  {
+    "id": "1787",
+    "title": "Déployer d'abord, sécuriser jamais: l’IA entre productivité et chaos de sécurité",
+    "track": "Security & Privacy",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 10",
+    "day": "wednesday"
+  },
+  {
+    "id": "12917",
+    "title": "Trop de news, pas assez de temps ? Génère tes propres podcasts de veille !",
+    "track": "People & Culture",
+    "format": "Lunch Talk",
+    "speakers": [],
+    "room": "TBA 4",
+    "day": "wednesday"
+  },
+  {
+    "id": "12914",
+    "title": "Handicap invisible : l’accessibilité commence dans les réunions (et l'IA aide)",
+    "track": "People & Culture",
+    "format": "Lunch Talk",
+    "speakers": [],
+    "room": "TBA 5",
+    "day": "wednesday"
+  },
+  {
+    "id": "12913",
+    "title": "JWT : maîtrisez la sécurité des jetons stateless",
+    "track": "Security & Privacy",
+    "format": "Lunch Talk",
+    "speakers": [],
+    "room": "TBA 6",
+    "day": "wednesday"
+  },
+  {
+    "id": "12916",
+    "title": "La transactionalité expliquée",
+    "track": "Data & Analytics",
+    "format": "Lunch Talk",
+    "speakers": [],
+    "room": "TBA 11",
+    "day": "wednesday"
+  },
+  {
+    "id": "12911",
+    "title": "Construire des agents IA en Kotlin avec Koog",
+    "track": "AI & Agentic Systems",
+    "format": "Lunch Talk",
+    "speakers": [],
+    "room": "TBA 12",
+    "day": "wednesday"
+  },
+  {
+    "id": "63474",
+    "title": "Le vrai coût d'un token: la facture cachée de l’IA générative",
+    "track": "AI & Agentic Systems",
+    "format": "Lunch Talk",
+    "speakers": [],
+    "room": "TBA 4",
+    "day": "wednesday"
+  },
+  {
+    "id": "63477",
+    "title": "GitHub Actions : une bombe à retardement pour la supply chain security",
+    "track": "Security & Privacy",
+    "format": "Lunch Talk",
+    "speakers": [],
+    "room": "TBA 5",
+    "day": "wednesday"
+  },
+  {
+    "id": "63482",
+    "title": "Le Guide du Testeur - 6 mauvaises habitudes à briser absolument",
+    "track": "Development Practices",
+    "format": "Lunch Talk",
+    "speakers": [],
+    "room": "TBA 6",
+    "day": "wednesday"
+  },
+  {
+    "id": "63480",
+    "title": "De l'éco-volontariat à la promotion de mon side project en Australie !",
+    "track": "People & Culture",
+    "format": "Lunch Talk",
+    "speakers": [],
+    "room": "TBA 11",
+    "day": "wednesday"
+  },
+  {
+    "id": "63476",
+    "title": "Comment le protocole BGP fait fonctionner Internet —et peut le faire disparaître",
+    "track": "Server-side & Cloud Platforms",
+    "format": "Lunch Talk",
+    "speakers": [],
+    "room": "TBA 12",
+    "day": "wednesday"
+  },
+  {
+    "id": "1862",
+    "title": "Comment l'IA a transformé la création graphique de Devoxx France",
+    "track": "People & Culture",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 3",
+    "day": "wednesday"
+  },
+  {
+    "id": "1863",
+    "title": "  ⌛ Et si on débuguait notre rapport au temps ?",
+    "track": "People & Culture",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 4",
+    "day": "wednesday"
+  },
+  {
+    "id": "2408",
+    "title": "Une approche bottom-up pour la construction d'une taxonomie produit",
+    "track": "AI & Agentic Systems",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 5",
+    "day": "wednesday"
+  },
+  {
+    "id": "1861",
+    "title": "Cache-moi si tu peux : patterns et pièges du cache en production",
+    "track": "Architecture",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 6",
+    "day": "wednesday"
+  },
+  {
+    "id": "1859",
+    "title": "CEL? Encore un autre langage d'expression?!",
+    "track": "Java & Languages",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 7",
+    "day": "wednesday"
+  },
+  {
+    "id": "1860",
+    "title": "Avec l’IA, la musique a-t-elle le blues ?",
+    "track": "AI & Agentic Systems",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 8",
+    "day": "wednesday"
+  },
+  {
+    "id": "2407",
+    "title": "Voyage au bout des APIs IO de Linux (de \"poll\" à \"io_uring\")",
+    "track": "Server-side & Cloud Platforms",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 9",
+    "day": "wednesday"
+  },
+  {
+    "id": "1864",
+    "title": "A door with no locks? Let’s talk about threat modeling",
+    "track": "Security & Privacy",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 10",
+    "day": "wednesday"
+  },
+  {
+    "id": "1858",
+    "title": "Virtual Threads, Structured Concurrency et Scoped Values en Java 25 et au-delà",
+    "track": "Java & Languages",
+    "format": "3H Deep Dive",
+    "speakers": [],
+    "room": "TBA 11",
+    "day": "wednesday"
+  },
+  {
+    "id": "1855",
+    "title": "Standards et agents IA : un tour d’horizon de MCP, A2A, ADK et plus encore",
+    "track": "AI & Agentic Systems",
+    "format": "3H Deep Dive",
+    "speakers": [],
+    "room": "TBA 12",
+    "day": "wednesday"
+  },
+  {
+    "id": "1853",
+    "title": "Specification Driven Development : Développer à l'ère des LLM",
+    "track": "AI & Agentic Systems",
+    "format": "3H Hands-on Lab",
+    "speakers": [],
+    "room": "TBA 13",
+    "day": "wednesday"
+  },
+  {
+    "id": "1854",
+    "title": "🐳 Docker Deep Dive : Apprends à dompter les baleines !",
+    "track": "Development Practices",
+    "format": "3H Hands-on Lab",
+    "speakers": [],
+    "room": "TBA 14",
+    "day": "wednesday"
+  },
+  {
+    "id": "1851",
+    "title": " Créer un Jeu Vidéo avec GitHub Copilot en 3h",
+    "track": "AI & Agentic Systems",
+    "format": "3H Hands-on Lab",
+    "speakers": [],
+    "room": "TBA 15",
+    "day": "wednesday"
+  },
+  {
+    "id": "1852",
+    "title": "Développer avec l'IA : et si c'était aussi simple qu'ajouter une librairie ?",
+    "track": "AI & Agentic Systems",
+    "format": "3H Hands-on Lab",
+    "speakers": [],
+    "room": "TBA 16",
+    "day": "wednesday"
+  },
+  {
+    "id": "1868",
+    "title": "De zéro à des milliards de traces, le tracing distribué chez Winamax",
+    "track": "Server-side & Cloud Platforms",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 3",
+    "day": "wednesday"
+  },
+  {
+    "id": "1869",
+    "title": "7 ans au pays de Kafka",
+    "track": "Data & Analytics",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 4",
+    "day": "wednesday"
+  },
+  {
+    "id": "2410",
+    "title": "Comment Harness a aidé Docaposte à sécuriser code et supply chain",
+    "track": "AI & Agentic Systems",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 5",
+    "day": "wednesday"
+  },
+  {
+    "id": "1866",
+    "title": "Serveurs MCP sécurisés avec Spring AI",
+    "track": "AI & Agentic Systems",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 6",
+    "day": "wednesday"
+  },
+  {
+    "id": "1867",
+    "title": "Tatouage numérique pour l'IA générative",
+    "track": "AI & Agentic Systems",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 7",
+    "day": "wednesday"
+  },
+  {
+    "id": "1865",
+    "title": "Outcoded by Our Kids : Il nous a fallu 20 ans… ils ont eu besoin de 20 prompts !",
+    "track": "Architecture",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 8",
+    "day": "wednesday"
+  },
+  {
+    "id": "1870",
+    "title": "The Sound of Your Secrets: Teaching Your Model to Spy So You Can Learn to Defend",
+    "track": "Security & Privacy",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 9",
+    "day": "wednesday"
+  },
+  {
+    "id": "2409",
+    "title": "Prolog : un langage mature mais sous-estimé pour de l’IA symbolique !",
+    "track": "Java & Languages",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 10",
+    "day": "wednesday"
+  },
+  {
+    "id": "2412",
+    "title": "L'IA dans le cycle de vie logiciel : quelles opportunités, quelles limites ? ",
+    "track": "AI & Agentic Systems",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 3",
+    "day": "wednesday"
+  },
+  {
+    "id": "1875",
+    "title": "UDA (Unified Data Architecture) à Netflix",
+    "track": "Architecture",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 4",
+    "day": "wednesday"
+  },
+  {
+    "id": "1874",
+    "title": "Tic-Tac... 💣! Maîtrisez le temps et NTP avant qu'il ne soit trop tard",
+    "track": "Server-side & Cloud Platforms",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 5",
+    "day": "wednesday"
+  },
+  {
+    "id": "1873",
+    "title": "HTTP/3 : 37 ans d’histoire du protocole HTTP",
+    "track": "People & Culture",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 6",
+    "day": "wednesday"
+  },
+  {
+    "id": "1872",
+    "title": "Comment concevoir et tester un site accessible ?",
+    "track": "Front-end & UX",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 7",
+    "day": "wednesday"
+  },
+  {
+    "id": "1871",
+    "title": "Sécuriser les MCPs pour les mettre en production",
+    "track": "Security & Privacy",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 8",
+    "day": "wednesday"
+  },
+  {
+    "id": "2411",
+    "title": "Kafka 4, fantastique ?",
+    "track": "Data & Analytics",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 9",
+    "day": "wednesday"
+  },
+  {
+    "id": "1876",
+    "title": "Learning modern Java the playful way",
+    "track": "Java & Languages",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 10",
+    "day": "wednesday"
+  },
+  {
+    "id": "1877",
+    "title": "Stop à la dette documentaire : Industrialisez vos ADRs et READMEs avec Spec-kit",
+    "track": "Development Practices",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 3",
+    "day": "wednesday"
+  },
+  {
+    "id": "1886",
+    "title": "Industrialisez la maintenance de vos stacks Dev et Ops.",
+    "track": "Server-side & Cloud Platforms",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 4",
+    "day": "wednesday"
+  },
+  {
+    "id": "1880",
+    "title": "Du texte aux données structurées complexes : quand le prompt ne suffit plus",
+    "track": "AI & Agentic Systems",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 5",
+    "day": "wednesday"
+  },
+  {
+    "id": "1884",
+    "title": "5 piliers pour manager une équipe performante, même en remote.",
+    "track": "People & Culture",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 6",
+    "day": "wednesday"
+  },
+  {
+    "id": "1883",
+    "title": "Supabase : l’alternative Open Source à Firebase",
+    "track": "Architecture",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 7",
+    "day": "wednesday"
+  },
+  {
+    "id": "1879",
+    "title": "Dagger à l’échelle : comment éviter de se poignarder avec ses pipelines",
+    "track": "Development Practices",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 8",
+    "day": "wednesday"
+  },
+  {
+    "id": "1878",
+    "title": "Conception d'une IA de jeu vidéo avec l'apprentissage par renforcement",
+    "track": "AI & Agentic Systems",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 9",
+    "day": "wednesday"
+  },
+  {
+    "id": "1881",
+    "title": "Question pour un cluster Kubernetes : Quiz sur Kubernetes & ses concepts",
+    "track": "Server-side & Cloud Platforms",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 10",
+    "day": "wednesday"
+  },
+  {
+    "id": "1885",
+    "title": "Listen to Production the Way It Deserves",
+    "track": "AI & Agentic Systems",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 11",
+    "day": "wednesday"
+  },
+  {
+    "id": "1882",
+    "title": "AWS Lambda officiellement Rust : du from-scratch aux bindings progressifs",
+    "track": "Java & Languages",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 12",
+    "day": "wednesday"
+  },
+  {
+    "id": "63486",
+    "title": "Meet with Spring",
+    "track": "Server-side & Cloud Platforms",
+    "format": "Meet with ...",
+    "speakers": [],
+    "room": "TBA 13",
+    "day": "wednesday"
+  },
+  {
+    "id": "63484",
+    "title": "Meet with Docker",
+    "track": "Development Practices",
+    "format": "Meet with ...",
+    "speakers": [],
+    "room": "TBA 14",
+    "day": "wednesday"
+  },
+  {
+    "id": "63487",
+    "title": "Meet with TamboUI",
+    "track": "Java & Languages",
+    "format": "Meet with ...",
+    "speakers": [],
+    "room": "TBA 15",
+    "day": "wednesday"
+  },
+  {
+    "id": "63485",
+    "title": "Meet the OpenSearch Project Community - Rencontre de la communauté OpenSearch",
+    "track": "Data & Analytics",
+    "format": "Meet with ...",
+    "speakers": [],
+    "room": "TBA 16",
+    "day": "wednesday"
+  },
+  {
+    "id": "1889",
+    "title": "Spécialisez vos Agents avec les Skills",
+    "track": "Development Practices",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 3",
+    "day": "wednesday"
+  },
+  {
+    "id": "1893",
+    "title": "Montez votre Café IA : 10 conseils pour parler d'IA à tous",
+    "track": "AI & Agentic Systems",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 5",
+    "day": "wednesday"
+  },
+  {
+    "id": "1894",
+    "title": "Passkeys : Adieu les mots de passe, bonjour la sécurité sans friction !",
+    "track": "Security & Privacy",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 6",
+    "day": "wednesday"
+  },
+  {
+    "id": "1890",
+    "title": "Maximiser votre productivité en rendant votre clavier 2.0 ergonomique",
+    "track": "Development Practices",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 7",
+    "day": "wednesday"
+  },
+  {
+    "id": "1887",
+    "title": "CLI-Driven Developer Experience : L'ingrédient secret d'une équipe alignée",
+    "track": "Architecture",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 8",
+    "day": "wednesday"
+  },
+  {
+    "id": "1891",
+    "title": "Le Frontend mérite aussi du monitoring !",
+    "track": "Server-side & Cloud Platforms",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 9",
+    "day": "wednesday"
+  },
+  {
+    "id": "1888",
+    "title": "Vos coding agents en mode YOLO… mais en toute sécurité",
+    "track": "AI & Agentic Systems",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 10",
+    "day": "wednesday"
+  },
+  {
+    "id": "1895",
+    "title": "Maternité dans la tech : Du témoignage à l’action",
+    "track": "People & Culture",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 11",
+    "day": "wednesday"
+  },
+  {
+    "id": "1892",
+    "title": "SVG et IA générative : comment repenser l’image interactive sur son site web",
+    "track": "Front-end & UX",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 12",
+    "day": "wednesday"
+  },
+  {
+    "id": "62501",
+    "title": "Le développeur face à l'IA : du prototypage rapide à la fin des intermédiaires ?",
+    "track": "AI & Agentic Systems",
+    "format": "Keynote",
+    "speakers": [],
+    "room": "TBA 2",
+    "day": "thursday"
+  },
+  {
+    "id": "1752",
+    "title": "L’IA sur le terrain : l’humain au cœur de la valeur",
+    "track": "AI & Agentic Systems",
+    "format": "Keynote",
+    "speakers": [],
+    "room": "TBA 2",
+    "day": "thursday"
+  },
+  {
+    "id": "2159",
+    "title": "Les design patterns agentiques dont vous êtes le héros",
+    "track": "AI & Agentic Systems",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 2",
+    "day": "thursday"
+  },
+  {
+    "id": "2168",
+    "title": "Gérer vos tickets support avec de l’IA mais sans cramer la planète",
+    "track": "AI & Agentic Systems",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 3",
+    "day": "thursday"
+  },
+  {
+    "id": "2163",
+    "title": "Another Brick in the WAL – Pourquoi la vitesse ne rime plus avec RAM",
+    "track": "Data & Analytics",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 4",
+    "day": "thursday"
+  },
+  {
+    "id": "2161",
+    "title": "Grandir avec le numérique : et si on apprenait aux enfants à s’en protéger ?",
+    "track": "People & Culture",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 5",
+    "day": "thursday"
+  },
+  {
+    "id": "2160",
+    "title": "L’ampoule qui en savait trop : voyage au cœur de la sécurité des objets connecté",
+    "track": "Security & Privacy",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 6",
+    "day": "thursday"
+  },
+  {
+    "id": "2164",
+    "title": "De 1 000 à 5 000 utilisateurs : scaler GitLab sans (trop) souffrir.",
+    "track": "Server-side & Cloud Platforms",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 7",
+    "day": "thursday"
+  },
+  {
+    "id": "2166",
+    "title": "Réplication des données avec Apache Accord",
+    "track": "Architecture",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 8",
+    "day": "thursday"
+  },
+  {
+    "id": "2165",
+    "title": "Façonner la pertinence et la résilience de notre expertise au-delà de 2030",
+    "track": "People & Culture",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 9",
+    "day": "thursday"
+  },
+  {
+    "id": "2413",
+    "title": "Concurrency Crossroads: Choosing between Reactive Programming & Virtual Threads",
+    "track": "Java & Languages",
+    "format": "2H Deep Dive",
+    "speakers": [],
+    "room": "TBA 10",
+    "day": "thursday"
+  },
+  {
+    "id": "2414",
+    "title": "▣ QR Codes : suivez les points sans vous perdre ! ▣",
+    "track": "Java & Languages",
+    "format": "2H Deep Dive",
+    "speakers": [],
+    "room": "TBA 11",
+    "day": "thursday"
+  },
+  {
+    "id": "2199",
+    "title": "Unconference : Le management sans filtre",
+    "track": "People & Culture",
+    "format": "2H Hands-on Lab",
+    "speakers": [],
+    "room": "TBA 12",
+    "day": "thursday"
+  },
+  {
+    "id": "2200",
+    "title": "Atelier LLM - Générations avancées - Multimodalité et long contexte",
+    "track": "AI & Agentic Systems",
+    "format": "2H Hands-on Lab",
+    "speakers": [],
+    "room": "TBA 13",
+    "day": "thursday"
+  },
+  {
+    "id": "2201",
+    "title": "Code Criminel : Résolvez l'enquête grâce à DuckDB",
+    "track": "Data & Analytics",
+    "format": "2H Hands-on Lab",
+    "speakers": [],
+    "room": "TBA 14",
+    "day": "thursday"
+  },
+  {
+    "id": "2202",
+    "title": "Vous pouvez venir à cet atelier les yeux fermés",
+    "track": "Front-end & UX",
+    "format": "2H Hands-on Lab",
+    "speakers": [],
+    "room": "TBA 15",
+    "day": "thursday"
+  },
+  {
+    "id": "2186",
+    "title": "API Security 2026 : Comment éviter de finir sur Have I Been Pwned ?",
+    "track": "Security & Privacy",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 2",
+    "day": "thursday"
+  },
+  {
+    "id": "2181",
+    "title": "Top 10 Event-Driven Architecture Pitfalls",
+    "track": "Architecture",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 3",
+    "day": "thursday"
+  },
+  {
+    "id": "2182",
+    "title": "The Anatomy of Memory in Humans and AI Agents",
+    "track": "AI & Agentic Systems",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 4",
+    "day": "thursday"
+  },
+  {
+    "id": "2184",
+    "title": "La boite à outils tech : l’écosystème BPCE qui simplifie la vie du développeur",
+    "track": "Development Practices",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 5",
+    "day": "thursday"
+  },
+  {
+    "id": "2183",
+    "title": " Êtes-vous prêt pour l'entreprise bionique ?",
+    "track": "AI & Agentic Systems",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 6",
+    "day": "thursday"
+  },
+  {
+    "id": "2188",
+    "title": "Understanding Prompt Injection - Techniques, Challenges, and Advanced Escalation",
+    "track": "Security & Privacy",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 7",
+    "day": "thursday"
+  },
+  {
+    "id": "2187",
+    "title": "L'Agentic Coding, nouveau territoire du Platform Engineering",
+    "track": "AI & Agentic Systems",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 8",
+    "day": "thursday"
+  },
+  {
+    "id": "2180",
+    "title": "Bye bye Vendor Lock-in : Standardisez vos Feature Flags avec OpenFeature",
+    "track": "Development Practices",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 9",
+    "day": "thursday"
+  },
+  {
+    "id": "2232",
+    "title": "Transformer son API Doc en levier de conversion : best pratices",
+    "track": "Development Practices",
+    "format": "Lunch Talk",
+    "speakers": [],
+    "room": "TBA 3",
+    "day": "thursday"
+  },
+  {
+    "id": "2216",
+    "title": "MLOps 🛠️ - Comprendre et combattre la dégradation des modèles en production ",
+    "track": "Data & Analytics",
+    "format": "Lunch Talk",
+    "speakers": [],
+    "room": "TBA 4",
+    "day": "thursday"
+  },
+  {
+    "id": "2214",
+    "title": "Un développeur au Bug Bounty privé d’OpenAI 🤓 🛡️ 🤖",
+    "track": "Security & Privacy",
+    "format": "Lunch Talk",
+    "speakers": [],
+    "room": "TBA 5",
+    "day": "thursday"
+  },
+  {
+    "id": "2210",
+    "title": "Comment contribuer à des projets Google comme 1 ère expérience professionnelle",
+    "track": "People & Culture",
+    "format": "Lunch Talk",
+    "speakers": [],
+    "room": "TBA 10",
+    "day": "thursday"
+  },
+  {
+    "id": "2215",
+    "title": "TemBoard : L’outil open source tout-en-un pour vos parc d'instances PostgreSQL",
+    "track": "Data & Analytics",
+    "format": "Lunch Talk",
+    "speakers": [],
+    "room": "TBA 11",
+    "day": "thursday"
+  },
+  {
+    "id": "63602",
+    "title": "Clean Code Matters",
+    "track": "Development Practices",
+    "format": "Lunch Talk",
+    "speakers": [],
+    "room": "TBA 3",
+    "day": "thursday"
+  },
+  {
+    "id": "63497",
+    "title": "Un mot de passe ? Non merci, j’ai une passkey.",
+    "track": "Security & Privacy",
+    "format": "Lunch Talk",
+    "speakers": [],
+    "room": "TBA 4",
+    "day": "thursday"
+  },
+  {
+    "id": "63500",
+    "title": "Les erreurs normales : Anatomie d'un renoncement collectif",
+    "track": "People & Culture",
+    "format": "Lunch Talk",
+    "speakers": [],
+    "room": "TBA 5",
+    "day": "thursday"
+  },
+  {
+    "id": "63493",
+    "title": "De l'intuition à l'IA : automatiser l'investigation de tests flaky",
+    "track": "AI & Agentic Systems",
+    "format": "Lunch Talk",
+    "speakers": [],
+    "room": "TBA 10",
+    "day": "thursday"
+  },
+  {
+    "id": "63496",
+    "title": "Chers Devs : Votre PM n'est (probablement) pas là pour vous pourrir la vie",
+    "track": "People & Culture",
+    "format": "Lunch Talk",
+    "speakers": [],
+    "room": "TBA 11",
+    "day": "thursday"
+  },
+  {
+    "id": "2252",
+    "title": "The Hive : coder un monolithe modulaire prêt pour les microservices",
+    "track": "Architecture",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 2",
+    "day": "thursday"
+  },
+  {
+    "id": "2253",
+    "title": "Comment les développeurs lisent du code ?",
+    "track": "People & Culture",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 3",
+    "day": "thursday"
+  },
+  {
+    "id": "2254",
+    "title": "Email at scale : comment on a survécu à 800M mails/an (et au DNS)",
+    "track": "Architecture",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 4",
+    "day": "thursday"
+  },
+  {
+    "id": "2416",
+    "title": "Silence is Coming: Survivre au chaos dans une archi événementielle distribuée",
+    "track": "Architecture",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 5",
+    "day": "thursday"
+  },
+  {
+    "id": "2249",
+    "title": "Unveiling the simple math that powers AI",
+    "track": "AI & Agentic Systems",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 6",
+    "day": "thursday"
+  },
+  {
+    "id": "2250",
+    "title": "ChatGPT ou GenUI ? Construire l'assistant SNCF Connect de demain 🚆 🚀",
+    "track": "AI & Agentic Systems",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 7",
+    "day": "thursday"
+  },
+  {
+    "id": "2415",
+    "title": "Astérix et les irréductibles positifs au service des communautés de pratique",
+    "track": "People & Culture",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 8",
+    "day": "thursday"
+  },
+  {
+    "id": "2251",
+    "title": "Les gardiens du Prompt: menaces et recettes de sécurité pour une production zen.",
+    "track": "AI & Agentic Systems",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 9",
+    "day": "thursday"
+  },
+  {
+    "id": "2244",
+    "title": "Informatique quantique, ce coup-ci on vous dit tout ! ",
+    "track": "People & Culture",
+    "format": "3H Deep Dive",
+    "speakers": [],
+    "room": "TBA 10",
+    "day": "thursday"
+  },
+  {
+    "id": "2243",
+    "title": "Compose & Dragons: le jeu de rôle des agents nourris aux Tiny Language Models",
+    "track": "AI & Agentic Systems",
+    "format": "3H Deep Dive",
+    "speakers": [],
+    "room": "TBA 11",
+    "day": "thursday"
+  },
+  {
+    "id": "2236",
+    "title": "Observability from scratch with OpenTelemetry",
+    "track": "Server-side & Cloud Platforms",
+    "format": "3H Hands-on Lab",
+    "speakers": [],
+    "room": "TBA 12",
+    "day": "thursday"
+  },
+  {
+    "id": "2233",
+    "title": "Créer son propre Jeu de Rôle en Agentic AI avec Strands Agents",
+    "track": "AI & Agentic Systems",
+    "format": "3H Hands-on Lab",
+    "speakers": [],
+    "room": "TBA 13",
+    "day": "thursday"
+  },
+  {
+    "id": "2234",
+    "title": "Effect-TS :  exploiter toute la puissance de TypeScript",
+    "track": "Java & Languages",
+    "format": "3H Hands-on Lab",
+    "speakers": [],
+    "room": "TBA 14",
+    "day": "thursday"
+  },
+  {
+    "id": "2235",
+    "title": "Meet & Chip – la rencontre sous tension",
+    "track": "Development Practices",
+    "format": "3H Hands-on Lab",
+    "speakers": [],
+    "room": "TBA 15",
+    "day": "thursday"
+  },
+  {
+    "id": "2261",
+    "title": "Tests end-to-end d’API générés par IA : un retour d’expérience en refonte legacy",
+    "track": "AI & Agentic Systems",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 2",
+    "day": "thursday"
+  },
+  {
+    "id": "2264",
+    "title": "Docker Agent - comment simplifier encore plus la création d'agents IA ?",
+    "track": "AI & Agentic Systems",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 3",
+    "day": "thursday"
+  },
+  {
+    "id": "2265",
+    "title": "Secure all the things: From IaC to Kubernetes",
+    "track": "Security & Privacy",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 4",
+    "day": "thursday"
+  },
+  {
+    "id": "2263",
+    "title": "Au coeur d’une pipeline: démystifions Vite et ses plugins",
+    "track": "Front-end & UX",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 5",
+    "day": "thursday"
+  },
+  {
+    "id": "2266",
+    "title": "Histoire de l'informatique au féminin",
+    "track": "People & Culture",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 6",
+    "day": "thursday"
+  },
+  {
+    "id": "2418",
+    "title": "AI Security, from PoC to production",
+    "track": "AI & Agentic Systems",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 7",
+    "day": "thursday"
+  },
+  {
+    "id": "2417",
+    "title": "Bearer of Good News",
+    "track": "Security & Privacy",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 8",
+    "day": "thursday"
+  },
+  {
+    "id": "2262",
+    "title": "Local-first et sync-engines, l'architecture du futur ?",
+    "track": "Architecture",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 9",
+    "day": "thursday"
+  },
+  {
+    "id": "2275",
+    "title": "Se retourner la tête avec les quiz Java de José et Jean-Michel",
+    "track": "Java & Languages",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 2",
+    "day": "thursday"
+  },
+  {
+    "id": "2419",
+    "title": "LLMs et Hallucinations : comprendre, mesurer, maitriser ",
+    "track": "AI & Agentic Systems",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 3",
+    "day": "thursday"
+  },
+  {
+    "id": "2277",
+    "title": "The Hidden Security Hazards in Your Java Stack",
+    "track": "Security & Privacy",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 4",
+    "day": "thursday"
+  },
+  {
+    "id": "2276",
+    "title": "Le mythe de la neutralité : quand la tech devient politique",
+    "track": "People & Culture",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 5",
+    "day": "thursday"
+  },
+  {
+    "id": "2274",
+    "title": "PostgreSQL Analytics : It's a Trap! ",
+    "track": "Data & Analytics",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 6",
+    "day": "thursday"
+  },
+  {
+    "id": "2278",
+    "title": "La révolution WebGPU : toute la puissance du GPU, sur le web et en dehors 🚀",
+    "track": "Front-end & UX",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 7",
+    "day": "thursday"
+  },
+  {
+    "id": "2273",
+    "title": "Women in software engineering: what gives? ",
+    "track": "People & Culture",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 8",
+    "day": "thursday"
+  },
+  {
+    "id": "2420",
+    "title": "Du Storytelling au rendu GPU : Quand Winamax remplace ta console de jeu",
+    "track": "Front-end & UX",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 9",
+    "day": "thursday"
+  },
+  {
+    "id": "2295",
+    "title": "Domptez vos Agents : AGENTS.md et Context Engineering pour une IA déterministe",
+    "track": "AI & Agentic Systems",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 2",
+    "day": "thursday"
+  },
+  {
+    "id": "2292",
+    "title": "Debugging with IntelliJ IDEA",
+    "track": "Java & Languages",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 3",
+    "day": "thursday"
+  },
+  {
+    "id": "2294",
+    "title": "La genIA directement dans mon navigateur, c’est possible ? (spoiler, oui 😉)",
+    "track": "Front-end & UX",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 4",
+    "day": "thursday"
+  },
+  {
+    "id": "2288",
+    "title": "Green Architecture : moins de gras, plus d’impact, plus d'efficacité !",
+    "track": "Architecture",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 5",
+    "day": "thursday"
+  },
+  {
+    "id": "2291",
+    "title": "Jujutsu, la cerise sur le git, oh !",
+    "track": "Development Practices",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 6",
+    "day": "thursday"
+  },
+  {
+    "id": "2290",
+    "title": "Automatisation intelligente en temps réel : quand Kafka rencontre n8n et l’IA",
+    "track": "AI & Agentic Systems",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 7",
+    "day": "thursday"
+  },
+  {
+    "id": "2293",
+    "title": "J'ai codé 47 pipelines IaC avant de comprendre: le guide du pipeline ultime",
+    "track": "Server-side & Cloud Platforms",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 8",
+    "day": "thursday"
+  },
+  {
+    "id": "2287",
+    "title": "Respectons (enfin) l'article 25 du RGPD avec PostgreSQL Anonymizer",
+    "track": "Development Practices",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 9",
+    "day": "thursday"
+  },
+  {
+    "id": "2289",
+    "title": "Sécurisez vos prototypes avec OAuth2-Proxy et Anubis",
+    "track": "Security & Privacy",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 10",
+    "day": "thursday"
+  },
+  {
+    "id": "2296",
+    "title": "Comment la Petite Souris gère ses milliards de dents avec TimescaleDB",
+    "track": "Data & Analytics",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 11",
+    "day": "thursday"
+  },
+  {
+    "id": "63490",
+    "title": "Meet with Quarkus",
+    "track": "Development Practices",
+    "format": "Meet with ...",
+    "speakers": [],
+    "room": "TBA 12",
+    "day": "thursday"
+  },
+  {
+    "id": "63491",
+    "title": "Meet with OpenRewrite",
+    "track": "Development Practices",
+    "format": "Meet with ...",
+    "speakers": [],
+    "room": "TBA 13",
+    "day": "thursday"
+  },
+  {
+    "id": "63492",
+    "title": "Meet with an OSS project: OpenFeature & GO Feature Flag",
+    "track": "Development Practices",
+    "format": "Meet with ...",
+    "speakers": [],
+    "room": "TBA 14",
+    "day": "thursday"
+  },
+  {
+    "id": "12924",
+    "title": "ClaudeCode.proTips(30, minutes=30).run()",
+    "track": "AI & Agentic Systems",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 2",
+    "day": "thursday"
+  },
+  {
+    "id": "12925",
+    "title": "La revanche des VMs: sandboxing avec NerdBox",
+    "track": "Security & Privacy",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 4",
+    "day": "thursday"
+  },
+  {
+    "id": "12927",
+    "title": "Spring Native et Boot 4.0: Où en sommes-nous ?",
+    "track": "Java & Languages",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 5",
+    "day": "thursday"
+  },
+  {
+    "id": "12922",
+    "title": "Observabilité PostgreSQL : la configuration des logs qui change tout.",
+    "track": "Data & Analytics",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 6",
+    "day": "thursday"
+  },
+  {
+    "id": "12923",
+    "title": "GitOps et le multi-environnements, une histoire de promotion",
+    "track": "Server-side & Cloud Platforms",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 7",
+    "day": "thursday"
+  },
+  {
+    "id": "12929",
+    "title": "A2A en 30 Minutes: Construire des agent IA qui communiquent",
+    "track": "AI & Agentic Systems",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 8",
+    "day": "thursday"
+  },
+  {
+    "id": "12918",
+    "title": "Mise : un multi-outil pour votre poste de Dev & Ops",
+    "track": "Development Practices",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 9",
+    "day": "thursday"
+  },
+  {
+    "id": "12920",
+    "title": "Du Sidecar à l'Ambient : Comprendre l'évolution du Service Mesh avec Istio",
+    "track": "Server-side & Cloud Platforms",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 10",
+    "day": "thursday"
+  },
+  {
+    "id": "12928",
+    "title": "NodeJS : Boostez vos tests d'intégration avec Vitest, Testcontainers et PGlite",
+    "track": "Development Practices",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 11",
+    "day": "thursday"
+  },
+  {
+    "id": "2334",
+    "title": "BOF des JUG Leaders",
+    "track": "People & Culture",
+    "format": "BOF",
+    "speakers": [],
+    "room": "TBA 4",
+    "day": "thursday"
+  },
+  {
+    "id": "2329",
+    "title": "BOF Duchess France - Table ronde \"Apprendre en permanence sans s'épuiser\"",
+    "track": "People & Culture",
+    "format": "BOF",
+    "speakers": [],
+    "room": "TBA 5",
+    "day": "thursday"
+  },
+  {
+    "id": "2332",
+    "title": "BoF Paris Scala User Group: REX - Loom en Scala 3, 3 ans après",
+    "track": "Java & Languages",
+    "format": "BOF",
+    "speakers": [],
+    "room": "TBA 10",
+    "day": "thursday"
+  },
+  {
+    "id": "2330",
+    "title": "Le 5ème Meetup Search, Data & AI à Devoxx France",
+    "track": "AI & Agentic Systems",
+    "format": "BOF",
+    "speakers": [],
+    "room": "TBA 11",
+    "day": "thursday"
+  },
+  {
+    "id": "2331",
+    "title": "BOF GoLang",
+    "track": "Java & Languages",
+    "format": "BOF",
+    "speakers": [],
+    "room": "TBA 12",
+    "day": "thursday"
+  },
+  {
+    "id": "2333",
+    "title": "Enregistrement du Podcast Bigdata Hebdo en Live ",
+    "track": "Data & Analytics",
+    "format": "BOF",
+    "speakers": [],
+    "room": "TBA 13",
+    "day": "thursday"
+  },
+  {
+    "id": "2336",
+    "title": "RUST Paris Meetup",
+    "track": "Java & Languages",
+    "format": "BOF",
+    "speakers": [],
+    "room": "TBA 4",
+    "day": "thursday"
+  },
+  {
+    "id": "2337",
+    "title": "Supply Chain Security : Rex et Pain Points de la CI/CD en 2026",
+    "track": "Security & Privacy",
+    "format": "BOF",
+    "speakers": [],
+    "room": "TBA 5",
+    "day": "thursday"
+  },
+  {
+    "id": "2339",
+    "title": "Dev With AI Meetup - L'avenir des développeurs",
+    "track": "AI & Agentic Systems",
+    "format": "BOF",
+    "speakers": [],
+    "room": "TBA 10",
+    "day": "thursday"
+  },
+  {
+    "id": "2338",
+    "title": "Concevons nous toujours des applications pour les humains ? ",
+    "track": "People & Culture",
+    "format": "BOF",
+    "speakers": [],
+    "room": "TBA 11",
+    "day": "thursday"
+  },
+  {
+    "id": "2335",
+    "title": "Staff42 - Meetup pour Staff Engineers (H/F)",
+    "track": "People & Culture",
+    "format": "BOF",
+    "speakers": [],
+    "room": "TBA 12",
+    "day": "thursday"
+  },
+  {
+    "id": "2111",
+    "title": "L'IA au défi de la condition humaine",
+    "track": "AI & Agentic Systems",
+    "format": "Keynote",
+    "speakers": [],
+    "room": "TBA 2",
+    "day": "friday"
+  },
+  {
+    "id": "2140",
+    "title": "La course à l’IA : La France risque-t-elle de devenir un \"territoire servant\"?",
+    "track": "AI & Agentic Systems",
+    "format": "Keynote",
+    "speakers": [],
+    "room": "TBA 2",
+    "day": "friday"
+  },
+  {
+    "id": "2171",
+    "title": "APIs, contextes et prompts : la nouvelle stack du développeur web",
+    "track": "AI & Agentic Systems",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 2",
+    "day": "friday"
+  },
+  {
+    "id": "2174",
+    "title": "Les Value Types ne sont pas ℂomplexes",
+    "track": "Java & Languages",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 3",
+    "day": "friday"
+  },
+  {
+    "id": "2170",
+    "title": "Maman, j'ai développé un synthétiseur dans mon navigateur !  😱 🎹 🎵",
+    "track": "Front-end & UX",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 4",
+    "day": "friday"
+  },
+  {
+    "id": "2176",
+    "title": "Et si on ouvrait le capot de PostgreSQL ?",
+    "track": "Data & Analytics",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 5",
+    "day": "friday"
+  },
+  {
+    "id": "2178",
+    "title": "#NoFrameworks: Build Your Own Agile, Burn the Playbook",
+    "track": "People & Culture",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 6",
+    "day": "friday"
+  },
+  {
+    "id": "2172",
+    "title": "Le futur du logiciel libre pour toi, moi et... les IAs",
+    "track": "People & Culture",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 7",
+    "day": "friday"
+  },
+  {
+    "id": "2175",
+    "title": "Limits, Requests, QoS, PriorityClasses, démystifions le scheduling dans K8s !",
+    "track": "Server-side & Cloud Platforms",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 8",
+    "day": "friday"
+  },
+  {
+    "id": "2169",
+    "title": "Quand la Magie exécute du Code",
+    "track": "Development Practices",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 9",
+    "day": "friday"
+  },
+  {
+    "id": "2177",
+    "title": "Kafka avec Raft en production : une nouvelle ère pour les commit logs distribués",
+    "track": "Architecture",
+    "format": "2H Deep Dive",
+    "speakers": [],
+    "room": "TBA 10",
+    "day": "friday"
+  },
+  {
+    "id": "2173",
+    "title": "Et si votre backend savait parler ? créer des agents vocaux IA en temps réel",
+    "track": "AI & Agentic Systems",
+    "format": "2H Deep Dive",
+    "speakers": [],
+    "room": "TBA 11",
+    "day": "friday"
+  },
+  {
+    "id": "2204",
+    "title": "Découvrir Linux au travers de l'analyse forensique de RAM",
+    "track": "Security & Privacy",
+    "format": "2H Hands-on Lab",
+    "speakers": [],
+    "room": "TBA 12",
+    "day": "friday"
+  },
+  {
+    "id": "2206",
+    "title": "Apprenez à écrire des tests front maintenables et résilients avec Playwright",
+    "track": "Front-end & UX",
+    "format": "2H Hands-on Lab",
+    "speakers": [],
+    "room": "TBA 13",
+    "day": "friday"
+  },
+  {
+    "id": "2205",
+    "title": "Unconference : Le rôle de Staff+ au quotidien",
+    "track": "People & Culture",
+    "format": "2H Hands-on Lab",
+    "speakers": [],
+    "room": "TBA 14",
+    "day": "friday"
+  },
+  {
+    "id": "2203",
+    "title": "Engineering multimodal AI video pipelines at scale: from zero to hero",
+    "track": "Data & Analytics",
+    "format": "2H Hands-on Lab",
+    "speakers": [],
+    "room": "TBA 15",
+    "day": "friday"
+  },
+  {
+    "id": "2195",
+    "title": "La magie d’OpenTelemetry : réécrire votre app en production",
+    "track": "Java & Languages",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 2",
+    "day": "friday"
+  },
+  {
+    "id": "2192",
+    "title": "IA for Fun : le meilleur de l’IA au service du n’importe quoi",
+    "track": "AI & Agentic Systems",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 3",
+    "day": "friday"
+  },
+  {
+    "id": "2189",
+    "title": "Staff & Principal Engineer ? Comment ça marche chez AXA ?",
+    "track": "People & Culture",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 4",
+    "day": "friday"
+  },
+  {
+    "id": "2191",
+    "title": "Votre second cerveau IA sans perdre votre âme",
+    "track": "AI & Agentic Systems",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 5",
+    "day": "friday"
+  },
+  {
+    "id": "2193",
+    "title": "Docker Compose votre Dev Toolkit pour AI & Cloud",
+    "track": "AI & Agentic Systems",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 6",
+    "day": "friday"
+  },
+  {
+    "id": "2190",
+    "title": "Les Fantastiques Petits Modèles de Langue (SLM) et quand les utiliser ",
+    "track": "AI & Agentic Systems",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 7",
+    "day": "friday"
+  },
+  {
+    "id": "2196",
+    "title": "Engineering a Modern Java Platform",
+    "track": "Java & Languages",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 8",
+    "day": "friday"
+  },
+  {
+    "id": "2198",
+    "title": "Lorsqu'un simple bug réseau vous emmène dans les entrailles de Linux...",
+    "track": "Server-side & Cloud Platforms",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 9",
+    "day": "friday"
+  },
+  {
+    "id": "100251",
+    "title": "Speechless Live @ Devoxx ",
+    "track": "People & Culture",
+    "format": "Speechless",
+    "speakers": [],
+    "room": "TBA 3",
+    "day": "friday"
+  },
+  {
+    "id": "21001",
+    "title": "Café Philoxx édition 2026",
+    "track": "People & Culture",
+    "format": "Café Philoxx",
+    "speakers": [],
+    "room": "TBA 16",
+    "day": "friday"
+  },
+  {
+    "id": "2231",
+    "title": "Prolongez la vie de vos dashboards : Guide de survie anti-sapin de Noël",
+    "track": "Front-end & UX",
+    "format": "Lunch Talk",
+    "speakers": [],
+    "room": "TBA 4",
+    "day": "friday"
+  },
+  {
+    "id": "2227",
+    "title": "OSINT : L’art de trouver ce qui ne devrait pas être trouvé",
+    "track": "Security & Privacy",
+    "format": "Lunch Talk",
+    "speakers": [],
+    "room": "TBA 5",
+    "day": "friday"
+  },
+  {
+    "id": "2228",
+    "title": "Chiffrement au repos – Clé maître basée sur un KEM hybride",
+    "track": "Security & Privacy",
+    "format": "Lunch Talk",
+    "speakers": [],
+    "room": "TBA 10",
+    "day": "friday"
+  },
+  {
+    "id": "2226",
+    "title": "Et si écrire du SQL redevenait cool ?",
+    "track": "Development Practices",
+    "format": "Lunch Talk",
+    "speakers": [],
+    "room": "TBA 11",
+    "day": "friday"
+  },
+  {
+    "id": "63610",
+    "title": "CVE vs CWE : de la correction de failles à l'éradication des causes profondes",
+    "track": "Security & Privacy",
+    "format": "Lunch Talk",
+    "speakers": [],
+    "room": "TBA 4",
+    "day": "friday"
+  },
+  {
+    "id": "63606",
+    "title": "Jujutsu et la fin de la peur du rebase !",
+    "track": "Development Practices",
+    "format": "Lunch Talk",
+    "speakers": [],
+    "room": "TBA 5",
+    "day": "friday"
+  },
+  {
+    "id": "63609",
+    "title": "Moins d’outils, plus d’impact : une stratégie de tests automatisés en scale-up",
+    "track": "Development Practices",
+    "format": "Lunch Talk",
+    "speakers": [],
+    "room": "TBA 10",
+    "day": "friday"
+  },
+  {
+    "id": "63605",
+    "title": "Être payé en equity : comment ça marche ?",
+    "track": "People & Culture",
+    "format": "Lunch Talk",
+    "speakers": [],
+    "room": "TBA 11",
+    "day": "friday"
+  },
+  {
+    "id": "2257",
+    "title": "Kubernetes et la JVM",
+    "track": "Java & Languages",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 2",
+    "day": "friday"
+  },
+  {
+    "id": "2258",
+    "title": "Les feature flags : une aide précieuse ou un frein pour une équipe",
+    "track": "Architecture",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 3",
+    "day": "friday"
+  },
+  {
+    "id": "2245",
+    "title": "Theory to Practice: Real-World Lessons in Post-Quantum Cryptography Migration",
+    "track": "Security & Privacy",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 4",
+    "day": "friday"
+  },
+  {
+    "id": "2259",
+    "title": "Le DevOps est mort, vive le Platform Engineering !",
+    "track": "Server-side & Cloud Platforms",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 5",
+    "day": "friday"
+  },
+  {
+    "id": "2256",
+    "title": "Fini les nuits difficiles: Comment l'IA a transformé nos astreintes",
+    "track": "AI & Agentic Systems",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 6",
+    "day": "friday"
+  },
+  {
+    "id": "2255",
+    "title": "Explorer en profondeur un domaine en explorant les publications scientifiques",
+    "track": "People & Culture",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 7",
+    "day": "friday"
+  },
+  {
+    "id": "2260",
+    "title": "SQL vs Les Préjugés",
+    "track": "Data & Analytics",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 8",
+    "day": "friday"
+  },
+  {
+    "id": "2246",
+    "title": "Retrouver l’étincelle : un \"Reboot\" de carrière",
+    "track": "People & Culture",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 9",
+    "day": "friday"
+  },
+  {
+    "id": "2248",
+    "title": "Autorisation avec Spring Security: permissions, roles et plus encore",
+    "track": "Security & Privacy",
+    "format": "3H Deep Dive",
+    "speakers": [],
+    "room": "TBA 10",
+    "day": "friday"
+  },
+  {
+    "id": "2247",
+    "title": "Serveurs MCP : bonnes pratiques, choix de conception et leurs conséquences",
+    "track": "AI & Agentic Systems",
+    "format": "3H Deep Dive",
+    "speakers": [],
+    "room": "TBA 11",
+    "day": "friday"
+  },
+  {
+    "id": "2239",
+    "title": "Vous croyez connaître Git ? Challenge Accepted",
+    "track": "Development Practices",
+    "format": "3H Hands-on Lab",
+    "speakers": [],
+    "room": "TBA 12",
+    "day": "friday"
+  },
+  {
+    "id": "2240",
+    "title": "Développer une Application Asynchrone avec l'API Structured Concurrency",
+    "track": "Java & Languages",
+    "format": "3H Hands-on Lab",
+    "speakers": [],
+    "room": "TBA 13",
+    "day": "friday"
+  },
+  {
+    "id": "2238",
+    "title": "🚀 De Java à l'IA : Construisez Votre Premier Système d'Agents Intelligents !",
+    "track": "AI & Agentic Systems",
+    "format": "3H Hands-on Lab",
+    "speakers": [],
+    "room": "TBA 14",
+    "day": "friday"
+  },
+  {
+    "id": "2237",
+    "title": "Jailbreak, Prompt Injection, MCP Poisoning... Don't Panic and Hack AI 🥰 🤖",
+    "track": "AI & Agentic Systems",
+    "format": "3H Hands-on Lab",
+    "speakers": [],
+    "room": "TBA 15",
+    "day": "friday"
+  },
+  {
+    "id": "2269",
+    "title": "L'Iceberg du CSS : Plongée dans les abysses du moteur de rendu",
+    "track": "Front-end & UX",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 2",
+    "day": "friday"
+  },
+  {
+    "id": "2272",
+    "title": "Détectives de la prod : résoudre l’enquête avant le crash",
+    "track": "Server-side & Cloud Platforms",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 3",
+    "day": "friday"
+  },
+  {
+    "id": "2422",
+    "title": "Steel for Vulnerabilities, Silver for Zombies: Hunting Java's Unseen Monsters",
+    "track": "Security & Privacy",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 4",
+    "day": "friday"
+  },
+  {
+    "id": "2268",
+    "title": "Éloge de la simplicité",
+    "track": "People & Culture",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 5",
+    "day": "friday"
+  },
+  {
+    "id": "2271",
+    "title": "Developers, start your nginx ! Propulsé par Java FFM API.",
+    "track": "Java & Languages",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 6",
+    "day": "friday"
+  },
+  {
+    "id": "2267",
+    "title": "Are We Ready For The Next Cyber Security Crisis Like Log4Shell?",
+    "track": "Security & Privacy",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 7",
+    "day": "friday"
+  },
+  {
+    "id": "2421",
+    "title": "All-In sur la plateforme : nouveau Poker @Betclic",
+    "track": "Architecture",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 8",
+    "day": "friday"
+  },
+  {
+    "id": "2270",
+    "title": "Noms de domaines : la grande histoire des petites extensions",
+    "track": "People & Culture",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 9",
+    "day": "friday"
+  },
+  {
+    "id": "2283",
+    "title": "Refactorer sans tout casser: anatomie des patterns de modernisation incrémentale",
+    "track": "Architecture",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 2",
+    "day": "friday"
+  },
+  {
+    "id": "2284",
+    "title": "De développeur à hacker : savoir casser, c'est savoir protéger ⚔️",
+    "track": "Security & Privacy",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 3",
+    "day": "friday"
+  },
+  {
+    "id": "2424",
+    "title": "Un sprint à Tokyo : voyage Agile au Japon",
+    "track": "People & Culture",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 4",
+    "day": "friday"
+  },
+  {
+    "id": "2281",
+    "title": "Performance de backend Spring : les techniques que tout dev devrait connaître",
+    "track": "Server-side & Cloud Platforms",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 5",
+    "day": "friday"
+  },
+  {
+    "id": "2280",
+    "title": "Semantic Layer : faire parler vos données avec l'IA sans hallucinations",
+    "track": "Data & Analytics",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 6",
+    "day": "friday"
+  },
+  {
+    "id": "2282",
+    "title": "Tu te mets combien en responsive CSS ? Edition 2026",
+    "track": "Front-end & UX",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 7",
+    "day": "friday"
+  },
+  {
+    "id": "2279",
+    "title": "Deterministic modernization in an age of AI",
+    "track": "AI & Agentic Systems",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 8",
+    "day": "friday"
+  },
+  {
+    "id": "2423",
+    "title": "Jdeps, Jlink et les layers : faites perdre du poids à vos images Docker Java !",
+    "track": "Development Practices",
+    "format": "Conference",
+    "speakers": [],
+    "room": "TBA 9",
+    "day": "friday"
+  },
+  {
+    "id": "12938",
+    "title": "JCStress : Plonger au cœur de la concurrence et des systèmes distribués en Java",
+    "track": "Development Practices",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 4",
+    "day": "friday"
+  },
+  {
+    "id": "12934",
+    "title": "Chrome DevTools MCP : donnez des yeux à votre IA",
+    "track": "AI & Agentic Systems",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 5",
+    "day": "friday"
+  },
+  {
+    "id": "12936",
+    "title": "Vibe-coder du lourd avec Kilocode !",
+    "track": "AI & Agentic Systems",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 6",
+    "day": "friday"
+  },
+  {
+    "id": "12941",
+    "title": "Observabilité CI/CD : Normaliser avec CDEvents",
+    "track": "Server-side & Cloud Platforms",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 7",
+    "day": "friday"
+  },
+  {
+    "id": "12939",
+    "title": "Error Prone : L'arme secrète de Google pour des lignes de code sans bug",
+    "track": "Java & Languages",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 8",
+    "day": "friday"
+  },
+  {
+    "id": "12933",
+    "title": "De la galère des setups locaux aux DevContainers : notre retour d'expérience.",
+    "track": "Development Practices",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 9",
+    "day": "friday"
+  },
+  {
+    "id": "12937",
+    "title": "Polars, la fin de Spark ?",
+    "track": "Data & Analytics",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 10",
+    "day": "friday"
+  },
+  {
+    "id": "12940",
+    "title": "Hackez la \"Due Diligence\" : 70 jours/homme sauvés grâce à gemini-cli",
+    "track": "Security & Privacy",
+    "format": "Tools-in-Action",
+    "speakers": [],
+    "room": "TBA 11",
+    "day": "friday"
+  },
+  {
+    "id": "2341",
+    "title": "Les Cast Codeurs sans casque, sans écran mais avec de la joie",
+    "track": "People & Culture",
+    "format": "Closing Keynote",
+    "speakers": [],
+    "room": "TBA 7",
+    "day": "friday"
+  }
+]

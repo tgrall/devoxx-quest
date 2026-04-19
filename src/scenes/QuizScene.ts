@@ -3,6 +3,7 @@ import type { PlayerStateStore } from "../systems/PlayerState";
 import { buildSponsorBadge } from "../systems/PlayerState";
 import type { QuizBundle, QuizQuestion, Sponsor } from "../types";
 import { Sfx } from "../systems/Sfx";
+import { t } from "../i18n";
 
 interface QuizSceneData {
   sponsor: Sponsor;
@@ -57,15 +58,15 @@ export default class QuizScene extends Phaser.Scene {
     const cx = width / 2, cy = height / 2;
 
     const tier = this.params.sponsor.tier.toUpperCase();
-    this.add.text(cx, cy - 220, `💼 ${this.params.sponsor.name}`, {
+    this.add.text(cx, cy - 220, t("quiz.sponsorHeader", { name: this.params.sponsor.name }), {
       fontFamily: "monospace", fontSize: "28px", color: "#fef3c7", fontStyle: "bold",
     }).setOrigin(0.5);
-    this.add.text(cx, cy - 190, `Tier: ${tier}  ·  Question ${this.idx + 1}/${this.questions.length}`, {
+    this.add.text(cx, cy - 190, t("quiz.progress", { tier, current: this.idx + 1, total: this.questions.length }), {
       fontFamily: "monospace", fontSize: "13px", color: "#a5b4fc",
     }).setOrigin(0.5);
 
     if (this.questions.length === 0) {
-      this.add.text(cx, cy, "No quiz available.", { fontFamily: "monospace", fontSize: "20px", color: "#fff" }).setOrigin(0.5);
+      this.add.text(cx, cy, t("quiz.noQuiz"), { fontFamily: "monospace", fontSize: "20px", color: "#fff" }).setOrigin(0.5);
       this.time.delayedCall(1000, () => this.finish());
       return;
     }
@@ -91,7 +92,7 @@ export default class QuizScene extends Phaser.Scene {
       btn.on("pointerdown", () => this.onAnswer(i, q, btn, label));
     });
 
-    this.add.text(cx, cy + 270, "Click or press 1–4 to answer  •  ESC to skip", {
+    this.add.text(cx, cy + 270, t("quiz.instructions"), {
       fontFamily: "monospace", fontSize: "11px", color: "#6b7280",
     }).setOrigin(0.5);
 
@@ -148,13 +149,13 @@ export default class QuizScene extends Phaser.Scene {
     this.children.removeAll();
     const { width, height } = this.scale;
     this.add.rectangle(0, 0, width, height, 0x000000, 0.75).setOrigin(0).setInteractive();
-    this.add.text(width / 2, height / 2 - 40, "Quiz complete!", {
+    this.add.text(width / 2, height / 2 - 40, t("quiz.complete"), {
       fontFamily: "monospace", fontSize: "28px", color: "#fef3c7", fontStyle: "bold",
     }).setOrigin(0.5);
     this.add.text(width / 2, height / 2,
-      `Correct: ${this.correctCount}/${this.questions.length}  ·  +${this.earnedXp} XP  ·  +${pts} pts`,
+      t("quiz.results", { correct: this.correctCount, total: this.questions.length, xp: this.earnedXp, pts }),
       { fontFamily: "monospace", fontSize: "18px", color: "#e0e7ff" }).setOrigin(0.5);
-    this.add.text(width / 2, height / 2 + 60, "Press SPACE to continue", {
+    this.add.text(width / 2, height / 2 + 60, t("quiz.pressContinue"), {
       fontFamily: "monospace", fontSize: "14px", color: "#a5b4fc",
     }).setOrigin(0.5);
 

@@ -1,4 +1,5 @@
 import Phaser from "phaser";
+import { t } from "../i18n";
 import { Leaderboard } from "../systems/Leaderboard";
 import type { PlayerStateStore } from "../systems/PlayerState";
 import { Sfx } from "../systems/Sfx";
@@ -24,27 +25,33 @@ export default class GameOverScene extends Phaser.Scene {
     const entries = Leaderboard.load();
     const cx = width / 2;
 
-    this.add.text(cx, 50, this.params.viewOnly ? "🏆 LEADERBOARD" : "🎉 RUN COMPLETE", {
+    this.add.text(cx, 50, this.params.viewOnly ? t("gameOver.leaderboardTitle") : t("gameOver.runComplete"), {
       fontFamily: "monospace", fontSize: "32px", color: "#fef3c7", fontStyle: "bold",
     }).setOrigin(0.5);
 
     if (!this.params.viewOnly && player) {
       const s = player.value;
-      this.add.text(cx, 110, `${s.name} — Level ${s.level} — ${s.xp} XP — ${s.cards.length} cards — ${s.badges.length} badges`, {
+      this.add.text(cx, 110, t("gameOver.finalStats", {
+        name: s.name,
+        level: s.level,
+        xp: s.xp,
+        cards: s.cards.length,
+        badges: s.badges.length,
+      }), {
         fontFamily: "monospace", fontSize: "16px", color: "#a5b4fc",
       }).setOrigin(0.5);
     }
 
-    this.add.text(cx, 170, "TOP 10", {
+    this.add.text(cx, 170, t("gameOver.top10"), {
       fontFamily: "monospace", fontSize: "18px", color: "#a5b4fc",
     }).setOrigin(0.5);
 
-    this.add.text(cx - 320, 210, "RANK  NAME                LEVEL   XP      CARDS   BADGES", {
+    this.add.text(cx - 320, 210, t("gameOver.columnHeaders"), {
       fontFamily: "monospace", fontSize: "12px", color: "#6b7280",
     });
 
     if (entries.length === 0) {
-      this.add.text(cx, 260, "No runs yet. Be the first!", {
+      this.add.text(cx, 260, t("gameOver.noRuns"), {
         fontFamily: "monospace", fontSize: "16px", color: "#9ca3af",
       }).setOrigin(0.5);
     } else {
@@ -56,7 +63,7 @@ export default class GameOverScene extends Phaser.Scene {
       });
     }
 
-    const btn = this.add.text(cx, height - 60, "▶  Main Menu", {
+    const btn = this.add.text(cx, height - 60, t("gameOver.mainMenu"), {
       fontFamily: "monospace", fontSize: "18px", color: "#e0e7ff",
       backgroundColor: "#312e81",
       padding: { left: 20, right: 20, top: 10, bottom: 10 },

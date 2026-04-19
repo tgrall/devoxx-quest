@@ -1,20 +1,34 @@
 import Phaser from "phaser";
+import { offLanguageChanged, onLanguageChanged, t } from "../i18n";
 import { SaveSystem } from "../systems/SaveSystem";
 import { createNewPlayer, PlayerStateStore } from "../systems/PlayerState";
 
 export default class MainMenuScene extends Phaser.Scene {
+  private langHandler!: (lng: string) => void;
+
   constructor() {
     super("MainMenuScene");
   }
 
   create() {
+    this.langHandler = () => this.refreshUI();
+    onLanguageChanged(this.langHandler);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      offLanguageChanged(this.langHandler);
+    });
+    this.refreshUI();
+  }
+
+  private refreshUI() {
+    this.children.removeAll(true);
+
     const { width, height } = this.scale;
     const cx = width / 2, cy = height / 2;
 
     this.add.rectangle(0, 0, width, height, 0x0b1021).setOrigin(0);
 
     this.add
-      .text(cx, cy - 180, "DEVOXX QUEST", {
+      .text(cx, cy - 180, t("mainMenu.title"), {
         fontFamily: "monospace",
         fontSize: "56px",
         color: "#a5b4fc",
@@ -23,7 +37,7 @@ export default class MainMenuScene extends Phaser.Scene {
       .setOrigin(0.5);
 
     this.add
-      .text(cx, cy - 130, "Devoxx France 2026 — unofficial fan game", {
+      .text(cx, cy - 130, t("mainMenu.subtitle"), {
         fontFamily: "monospace",
         fontSize: "16px",
         color: "#818cf8",
@@ -32,8 +46,9 @@ export default class MainMenuScene extends Phaser.Scene {
 
     const existing = SaveSystem.load();
 
-    const newBtn = this.makeButton(cx, cy - 20, existing ? "▶  New Game  (reset)" : "▶  New Game", () => {
-      const name = window.prompt("Your developer name?", existing?.name || "Dev") || "Dev";
+    this.makeButton(cx, cy - 20, t(existing ? "mainMenu.newGameReset" : "mainMenu.newGame"), () => {
+      const defaultName = existing?.name || t("mainMenu.defaultName");
+      const name = window.prompt(t("mainMenu.promptName"), defaultName) || t("mainMenu.defaultName");
       const state = createNewPlayer(name.slice(0, 24));
       SaveSystem.save(state);
       this.registry.set("player", new PlayerStateStore(state));
@@ -41,18 +56,27 @@ export default class MainMenuScene extends Phaser.Scene {
     });
 
     if (existing) {
-      this.makeButton(cx, cy + 40, `⏵  Continue as ${existing.name}  (L${existing.level}, ${existing.xp} XP)`, () => {
-        this.registry.set("player", new PlayerStateStore(existing));
-        this.scene.start("VenueScene");
-      });
+      this.makeButton(
+        cx,
+        cy + 40,
+        t("mainMenu.continueAs", { name: existing.name, level: existing.level, xp: existing.xp }),
+        () => {
+          this.registry.set("player", new PlayerStateStore(existing));
+          this.scene.start("VenueScene");
+        },
+      );
     }
 
-    this.makeButton(cx, cy + (existing ? 100 : 40), "🏆  Leaderboard", () => {
+    this.makeButton(cx, cy + (existing ? 100 : 40), t("mainMenu.leaderboard"), () => {
       this.scene.start("GameOverScene", { viewOnly: true });
     });
 
+    this.makeButton(cx, cy + (existing ? 160 : 100), t("mainMenu.settings"), () => {
+      this.scene.start("SettingsScene", { returnScene: "MainMenuScene" });
+    });
+
     this.add
-      .text(cx, height - 40, "Controls: Arrows/WASD to move • SPACE to interact • I inventory • B badges • ESC menu", {
+      .text(cx, height - 40, t("mainMenu.controls"), {
         fontFamily: "monospace",
         fontSize: "12px",
         color: "#6b7280",
@@ -60,7 +84,7 @@ export default class MainMenuScene extends Phaser.Scene {
       .setOrigin(0.5);
 
     this.add
-      .text(cx, height - 20, "Data: devoxx.fr + devoxxfr2026.cfp.dev  •  Art: CC0 procedural  •  Fan project", {
+      .text(cx, height - 20, t("mainMenu.attribution"), {
         fontFamily: "monospace",
         fontSize: "10px",
         color: "#4b5563",
@@ -69,7 +93,7 @@ export default class MainMenuScene extends Phaser.Scene {
   }
 
   private makeButton(x: number, y: number, label: string, onClick: () => void) {
-    const t = this.add
+    const btn = this.add
       .text(x, y, label, {
         fontFamily: "monospace",
         fontSize: "20px",
@@ -79,9 +103,9 @@ export default class MainMenuScene extends Phaser.Scene {
       })
       .setOrigin(0.5)
       .setInteractive({ useHandCursor: true });
-    t.on("pointerover", () => t.setStyle({ backgroundColor: "#4338ca" }));
-    t.on("pointerout", () => t.setStyle({ backgroundColor: "#312e81" }));
-    t.on("pointerdown", onClick);
-    return t;
+    btn.on("pointerover", () => btn.setStyle({ backgroundColor: "#4338ca" }));
+    btn.on("pointerout", () => btn.setStyle({ backgroundColor: "#312e81" }));
+    btn.on("pointerdown", onClick);
+    return btn;
   }
 }

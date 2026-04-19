@@ -1,5 +1,6 @@
 import Phaser from "phaser";
-import type { Achievement, Badge, PlayerState, SkillCard, Sponsor, Talk } from "../types";
+import type { Badge, PlayerState, SkillCard, Sponsor, Talk } from "../types";
+import { t } from "../i18n";
 import { SaveSystem } from "./SaveSystem";
 
 export const PLAYER_EVENTS = {
@@ -57,7 +58,7 @@ export class PlayerStateStore {
     this.events.emit(PLAYER_EVENTS.CHANGE, this.state);
     if (this.state.level > prevLevel) {
       this.events.emit(PLAYER_EVENTS.LEVEL_UP, this.state.level);
-      this.emitToast(`⬆ Level up! You are level ${this.state.level}`);
+      this.emitToast(t("toasts.levelUp", { level: this.state.level }));
     }
     if (opts.toast) this.emitToast(opts.toast);
   }
@@ -68,7 +69,7 @@ export class PlayerStateStore {
 
   addXp(amount: number, reason?: string) {
     this.state.xp += amount;
-    this.commit({ toast: reason ? `+${amount} XP — ${reason}` : `+${amount} XP` });
+    this.commit({ toast: reason ? t("toasts.xpWithReason", { amount, reason }) : t("toasts.xpOnly", { amount }) });
   }
 
   addPoints(amount: number) {
@@ -86,7 +87,7 @@ export class PlayerStateStore {
   addBadge(badge: Badge) {
     if (this.state.badges.some((b) => b.id === badge.id)) return;
     this.state.badges.push(badge);
-    this.commit({ toast: `🏅 Badge: ${badge.label}` });
+    this.commit({ toast: t("toasts.badgeEarned", { label: badge.label }) });
   }
 
   addCard(card: SkillCard) {
@@ -102,15 +103,21 @@ export class PlayerStateStore {
       epic: "🟣",
       legendary: "🟡",
     };
-    this.commit({ toast: `${rarityEmoji[card.rarity]} Skill Card: ${card.name} (+${card.xp} XP)` });
+    this.commit({ toast: t("toasts.cardAcquired", { emoji: rarityEmoji[card.rarity], name: card.name, xp: card.xp }) });
   }
 
-  unlockAchievement(a: Omit<Achievement, "unlocked" | "unlockedAt">) {
+  unlockAchievement(a: { id: string }) {
     const existing = this.state.achievements[a.id];
     if (existing?.unlocked) return;
-    this.state.achievements[a.id] = { ...a, unlocked: true, unlockedAt: Date.now() };
+    this.state.achievements[a.id] = {
+      id: a.id,
+      label: t(`achievements.${a.id}.label`),
+      description: t(`achievements.${a.id}.description`),
+      unlocked: true,
+      unlockedAt: Date.now(),
+    };
     this.events.emit(PLAYER_EVENTS.ACHIEVEMENT, this.state.achievements[a.id]);
-    this.emitToast(`🏆 Achievement: ${a.label}`);
+    this.emitToast(t("toasts.achievementUnlocked", { label: t(`achievements.${a.id}.label`) }));
     this.commit();
   }
 
