@@ -1,0 +1,116 @@
+{
+  "mainMenu": {
+    "title": "DEVOXX QUEST",
+    "subtitle": "Devoxx France 2026 — fan game non ufficiale",
+    "newGameReset": "▶  Nuova partita  (reset)",
+    "newGame": "▶  Nuova partita",
+    "promptName": "Il tuo nome da sviluppatore?",
+    "defaultName": "Dev",
+    "continueAs": "⏵  Continua come {{name}}  (L{{level}}, {{xp}} XP)",
+    "leaderboard": "🏆  Classifica",
+    "settings": "⚙  Impostazioni",
+    "controls": "Controlli: Frecce/WASD per muoverti • SPAZIO per interagire • I inventario • B badge • ESC menu",
+    "attribution": "Dati: devoxx.fr + devoxxfr2026.cfp.dev  •  Art: CC0 procedurale  •  Progetto fan"
+  },
+  "hud": {
+    "level": "{{name}} · Lv {{level}}",
+    "points": "⭐ {{points}}",
+    "cards": "🃏 {{count}}",
+    "badges": "🏅 {{count}}",
+    "controlHints": "I inv • B badge • M muto • ESC menu",
+    "muted": "🔇 Audio disattivato",
+    "soundOn": "🔊 Audio attivo"
+  },
+  "venue": {
+    "talkToSponsor": "[SPAZIO] Parla con {{name}}",
+    "attendTalk": "[SPAZIO] Assisti a un talk in {{name}}",
+    "welcome": "Benvenuto a Devoxx France 2026, {{name}}!",
+    "talkRoomLabel": "🎤 {{room}}  ({{count}} talk)"
+  },
+  "quiz": {
+    "sponsorHeader": "💼 {{name}}",
+    "progress": "Livello: {{tier}}  ·  Domanda {{current}}/{{total}}",
+    "noQuiz": "Nessun quiz disponibile.",
+    "instructions": "Clicca o premi 1–4 per rispondere  •  ESC per saltare",
+    "complete": "Quiz completato!",
+    "results": "Corrette: {{correct}}/{{total}}  ·  +{{xp}} XP  ·  +{{pts}} pti",
+    "pressContinue": "Premi SPAZIO per continuare"
+  },
+  "talk": {
+    "attending": "🎤 Stai assistendo a un talk…",
+    "with": "con {{speakers}}",
+    "absorbing": "Stai assorbendo conoscenza…",
+    "skillCard": "CARTA ABILITÀ",
+    "xpAmount": "+{{xp}} XP",
+    "pressContinue": "Premi SPAZIO per continuare"
+  },
+  "inventory": {
+    "title": "🎒 INVENTARIO",
+    "tabCards": "🃏 Carte abilità",
+    "tabBadges": "🏅 Badge",
+    "tabStats": "📊 Statistiche",
+    "noCards": "Ancora nessuna carta abilità. Visita una sala talk!",
+    "andMore": "…e altre {{count}}",
+    "noBadges": "Ancora nessun badge. Supera i quiz degli sponsor per guadagnarli!",
+    "achievementsTitle": "🏆 Obiettivi",
+    "closeHint": "ESC / I / B per chiudere",
+    "statsName": "Nome:",
+    "statsLevel": "Livello:",
+    "statsXp": "XP:",
+    "statsPoints": "Punti:",
+    "statsCards": "Carte abilità:",
+    "statsBadges": "Badge:",
+    "statsSponsors": "Sponsor incontrati:",
+    "statsTalks": "Talk seguiti:"
+  },
+  "gameOver": {
+    "leaderboardTitle": "🏆 CLASSIFICA",
+    "runComplete": "🎉 RUN COMPLETATA",
+    "finalStats": "{{name}} — Livello {{level}} — {{xp}} XP — {{cards}} carte — {{badges}} badge",
+    "top10": "TOP 10",
+    "columnHeaders": "POSIZ.  NOME               LIVELLO  XP      CARTE   BADGE",
+    "noRuns": "Ancora nessuna run. Sii il primo!",
+    "mainMenu": "▶  Menu principale"
+  },
+  "achievements": {
+    "first-steps": { "label": "Primi passi", "description": "Visita il tuo primo sponsor." },
+    "first-card": { "label": "Collezionista di carte", "description": "Ottieni la tua prima carta abilità." },
+    "sponsor-5": { "label": "Networker", "description": "Visita 5 sponsor." },
+    "sponsor-all": { "label": "Leggenda della lobby", "description": "Visita tutti gli sponsor." },
+    "cards-10": { "label": "Talk addicted", "description": "Colleziona 10 carte abilità." },
+    "legendary": { "label": "Conoscenza mitica", "description": "Ottieni una carta abilità leggendaria." },
+    "level-5": { "label": "Stella nascente", "description": "Raggiungi il livello 5." },
+    "level-10": { "label": "Dev esperto", "description": "Raggiungi il livello 10." },
+    "polyglot": { "label": "Poliglotta", "description": "Colleziona carte da 5 track diverse." }
+  },
+  "toasts": {
+    "levelUp": "⬆ Sali di livello! Sei al livello {{level}}",
+    "xpWithReason": "+{{amount}} XP — {{reason}}",
+    "xpOnly": "+{{amount}} XP",
+    "badgeEarned": "🏅 Badge: {{label}}",
+    "achievementUnlocked": "🏆 Obiettivo: {{label}}",
+    "cardAcquired": "{{emoji}} Carta abilità: {{name}} (+{{xp}} XP)"
+  },
+  "rarity": {
+    "common": "Comune",
+    "rare": "Rara",
+    "epic": "Epica",
+    "legendary": "Leggendaria"
+  },
+  "settings": {
+    "title": "⚙ IMPOSTAZIONI",
+    "language": "Lingua",
+    "sound": "Audio",
+    "soundOn": "Attivo",
+    "soundOff": "Disattivato",
+    "playerName": "Nome giocatore",
+    "changeName": "Cambia",
+    "resetData": "Azzera dati di salvataggio",
+    "resetConfirm": "Sei sicuro? Tutti i progressi verranno eliminati!",
+    "debugMode": "Modalità debug",
+    "on": "ON",
+    "off": "OFF",
+    "back": "← Indietro"
+  },
+  "loading": "Caricamento di Devoxx Quest…"
+}

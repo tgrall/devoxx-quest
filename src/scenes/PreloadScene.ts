@@ -2,19 +2,23 @@ import Phaser from "phaser";
 import sponsorsJson from "../data/sponsors.json";
 import enQuizzes from "../i18n/locales/en-quiz.json";
 import frQuizzes from "../i18n/locales/fr-quiz.json";
+import itQuizzes from "../i18n/locales/it-quiz.json";
 import enTalks from "../i18n/locales/en-talks.json";
 import frTalks from "../i18n/locales/fr-talks.json";
+import itTalks from "../i18n/locales/it-talks.json";
 import type { QuizBundle, Sponsor, Talk } from "../types";
 import { currentLanguage, onLanguageChanged, offLanguageChanged } from "../i18n";
 
 const quizzesByLang: Record<string, QuizBundle[]> = {
   en: enQuizzes as QuizBundle[],
   fr: frQuizzes as QuizBundle[],
+  it: itQuizzes as QuizBundle[],
 };
 
 const talksByLang: Record<string, Talk[]> = {
   en: enTalks as Talk[],
   fr: frTalks as Talk[],
+  it: itTalks as Talk[],
 };
 
 export default class PreloadScene extends Phaser.Scene {

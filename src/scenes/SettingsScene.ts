@@ -72,7 +72,10 @@ export default class SettingsScene extends Phaser.Scene {
     const frBtn = this.makeToggle(cx + 200, y, "Français", lang === "fr", async () => {
       await changeLanguage("fr");
     });
-    enBtn; frBtn;
+    const itBtn = this.makeToggle(cx + 320, y, "Italiano", lang === "it", async () => {
+      await changeLanguage("it");
+    });
+    enBtn; frBtn; itBtn;
     y += 60;
 
     // --- Sound ---
