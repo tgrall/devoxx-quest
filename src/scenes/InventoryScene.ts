@@ -1,30 +1,45 @@
 import Phaser from "phaser";
+import { t } from "../i18n";
 import type { PlayerStateStore } from "../systems/PlayerState";
 import { ACHIEVEMENTS } from "../systems/Achievements";
 import type { Sponsor } from "../types";
-import { t } from "../i18n";
+import { KeyboardUiNavigator, createTextFocusStyler } from "../ui/KeyboardUiNavigator";
 
 interface InventorySceneData { tab: "cards" | "badges" | "stats"; onDone: () => void }
+
+const INVENTORY_TAB_NAV_KEYS = {
+  cards: "inventory-tab-cards",
+  badges: "inventory-tab-badges",
+  stats: "inventory-tab-stats",
+} as const;
 
 export default class InventoryScene extends Phaser.Scene {
   constructor() { super("InventoryScene"); }
   private params!: InventorySceneData;
   private activeTab: InventorySceneData["tab"] = "cards";
+  private navigator!: KeyboardUiNavigator;
+  private readonly close = () => { this.params.onDone(); this.scene.stop(); };
 
   init(data: InventorySceneData) { this.params = data; this.activeTab = data.tab; }
 
   create() {
+    this.navigator = new KeyboardUiNavigator(this);
     this.render();
 
-    const close = () => { this.params.onDone(); this.scene.stop(); };
-    this.input.keyboard!.on("keydown-ESC", close);
-    this.input.keyboard!.on("keydown-I", close);
-    this.input.keyboard!.on("keydown-B", close);
-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.input.keyboard?.removeAllListeners());
+    this.input.keyboard!.on("keydown-ESC", this.close);
+    this.input.keyboard!.on("keydown-I", this.close);
+    this.input.keyboard!.on("keydown-B", this.close);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.navigator.destroy();
+      this.input.keyboard?.off("keydown-ESC", this.close);
+      this.input.keyboard?.off("keydown-I", this.close);
+      this.input.keyboard?.off("keydown-B", this.close);
+    });
   }
 
   private render() {
-    this.children.removeAll();
+    this.navigator.clear(false);
+    this.children.removeAll(true);
     const { width, height } = this.scale;
     this.add.rectangle(0, 0, width, height, 0x000000, 0.9).setOrigin(0).setInteractive();
     const cx = width / 2;
@@ -38,16 +53,36 @@ export default class InventoryScene extends Phaser.Scene {
       { key: "badges", label: t("inventory.tabBadges") },
       { key: "stats", label: t("inventory.tabStats") },
     ];
-    tabs.forEach((t, i) => {
+    tabs.forEach((tab, i) => {
       const x = cx + (i - 1) * 200;
-      const active = this.activeTab === t.key;
-      const btn = this.add.text(x, 90, t.label, {
+      const active = this.activeTab === tab.key;
+      const bg = active ? "#4338ca" : "#1f2937";
+      const color = active ? "#fef3c7" : "#9ca3af";
+      const btn = this.add.text(x, 90, tab.label, {
         fontFamily: "monospace", fontSize: "16px",
-        color: active ? "#fef3c7" : "#9ca3af",
-        backgroundColor: active ? "#4338ca" : "#1f2937",
+        color,
+        backgroundColor: bg,
         padding: { left: 14, right: 14, top: 8, bottom: 8 },
       }).setOrigin(0.5).setInteractive({ useHandCursor: true });
-      btn.on("pointerdown", () => { this.activeTab = t.key; this.render(); });
+      this.navigator.register({
+        target: btn,
+        onActivate: () => this.switchTab(tab.key),
+        metadata: {
+          key: INVENTORY_TAB_NAV_KEYS[tab.key],
+          row: 0,
+          column: i,
+        },
+        applyStyle: createTextFocusStyler({
+          defaultBackground: bg,
+          focusedBackground: active ? "#6366f1" : "#312e81",
+          hoverBackground: active ? "#4f46e5" : "#312e81",
+          focusedHoverBackground: active ? "#6366f1" : "#4338ca",
+          defaultColor: color,
+          focusedColor: active ? "#fef3c7" : "#e0e7ff",
+          hoverColor: active ? "#fef3c7" : "#e0e7ff",
+          focusedHoverColor: active ? "#fef3c7" : "#e0e7ff",
+        }),
+      });
     });
 
     if (this.activeTab === "cards") this.renderCards();
@@ -57,6 +92,17 @@ export default class InventoryScene extends Phaser.Scene {
     this.add.text(cx, height - 24, t("inventory.closeHint"), {
       fontFamily: "monospace", fontSize: "12px", color: "#6b7280",
     }).setOrigin(0.5);
+
+    this.navigator.focusByKey(INVENTORY_TAB_NAV_KEYS[this.activeTab]);
+  }
+
+  private switchTab(tab: InventorySceneData["tab"]) {
+    if (this.activeTab === tab) {
+      return;
+    }
+
+    this.activeTab = tab;
+    this.render();
   }
 
   private renderCards() {
