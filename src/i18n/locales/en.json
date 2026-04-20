@@ -55,7 +55,7 @@
     "andMore": "…and {{count}} more",
     "noBadges": "No badges yet. Ace sponsor quizzes to earn them!",
     "achievementsTitle": "🏆 Achievements",
-    "closeHint": "ESC / I / B to close",
+    "closeHint": "←/→ tabs • ENTER select • ESC / I / B close",
     "statsName": "Name:",
     "statsLevel": "Level:",
     "statsXp": "XP:",

@@ -2,15 +2,30 @@ import Phaser from "phaser";
 import { offLanguageChanged, onLanguageChanged, t } from "../i18n";
 import { SaveSystem } from "../systems/SaveSystem";
 import { createNewPlayer, PlayerStateStore } from "../systems/PlayerState";
+import { createTextFocusStyler, KeyboardUiNavigator } from "../ui/KeyboardUiNavigator";
+
+const menuButtonStyler = createTextFocusStyler({
+  defaultBackground: "#312e81",
+  focusedBackground: "#4338ca",
+  hoverBackground: "#4338ca",
+  focusedHoverBackground: "#4338ca",
+  defaultColor: "#e0e7ff",
+  focusedColor: "#e0e7ff",
+});
 
 export default class MainMenuScene extends Phaser.Scene {
   private langHandler!: (lng: string) => void;
+  private navigator!: KeyboardUiNavigator;
 
   constructor() {
     super("MainMenuScene");
   }
 
   create() {
+    this.navigator = new KeyboardUiNavigator(this, {
+      autoFocus: true,
+      allowHorizontalNavigation: false,
+    });
     this.langHandler = () => this.refreshUI();
     onLanguageChanged(this.langHandler);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
@@ -20,6 +35,7 @@ export default class MainMenuScene extends Phaser.Scene {
   }
 
   private refreshUI() {
+    this.navigator.clear(false);
     this.children.removeAll(true);
 
     const { width, height } = this.scale;
@@ -46,7 +62,7 @@ export default class MainMenuScene extends Phaser.Scene {
 
     const existing = SaveSystem.load();
 
-    this.makeButton(cx, cy - 20, t(existing ? "mainMenu.newGameReset" : "mainMenu.newGame"), () => {
+    this.makeButton("new-game", cx, cy - 20, t(existing ? "mainMenu.newGameReset" : "mainMenu.newGame"), () => {
       const defaultName = existing?.name || t("mainMenu.defaultName");
       const name = window.prompt(t("mainMenu.promptName"), defaultName) || t("mainMenu.defaultName");
       const state = createNewPlayer(name.slice(0, 24));
@@ -57,6 +73,7 @@ export default class MainMenuScene extends Phaser.Scene {
 
     if (existing) {
       this.makeButton(
+        "continue",
         cx,
         cy + 40,
         t("mainMenu.continueAs", { name: existing.name, level: existing.level, xp: existing.xp }),
@@ -67,11 +84,11 @@ export default class MainMenuScene extends Phaser.Scene {
       );
     }
 
-    this.makeButton(cx, cy + (existing ? 100 : 40), t("mainMenu.leaderboard"), () => {
+    this.makeButton("leaderboard", cx, cy + (existing ? 100 : 40), t("mainMenu.leaderboard"), () => {
       this.scene.start("GameOverScene", { viewOnly: true });
     });
 
-    this.makeButton(cx, cy + (existing ? 160 : 100), t("mainMenu.settings"), () => {
+    this.makeButton("settings", cx, cy + (existing ? 160 : 100), t("mainMenu.settings"), () => {
       this.scene.start("SettingsScene", { returnScene: "MainMenuScene" });
     });
 
@@ -100,7 +117,7 @@ export default class MainMenuScene extends Phaser.Scene {
       .setOrigin(0.5);
   }
 
-  private makeButton(x: number, y: number, label: string, onClick: () => void) {
+  private makeButton(key: string, x: number, y: number, label: string, onClick: () => void) {
     const btn = this.add
       .text(x, y, label, {
         fontFamily: "monospace",
@@ -111,9 +128,15 @@ export default class MainMenuScene extends Phaser.Scene {
       })
       .setOrigin(0.5)
       .setInteractive({ useHandCursor: true });
-    btn.on("pointerover", () => btn.setStyle({ backgroundColor: "#4338ca" }));
-    btn.on("pointerout", () => btn.setStyle({ backgroundColor: "#312e81" }));
-    btn.on("pointerdown", onClick);
+    btn.on("pointerover", () => {
+      this.navigator.focusByKey(key);
+    });
+    this.navigator.register({
+      target: btn,
+      onActivate: onClick,
+      metadata: { key },
+      applyStyle: menuButtonStyler,
+    });
     return btn;
   }
 }

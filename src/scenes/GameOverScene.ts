@@ -3,6 +3,7 @@ import { t } from "../i18n";
 import { Leaderboard } from "../systems/Leaderboard";
 import type { PlayerStateStore } from "../systems/PlayerState";
 import { Sfx } from "../systems/Sfx";
+import { createTextFocusStyler, KeyboardUiNavigator } from "../ui/KeyboardUiNavigator";
 
 interface Data { viewOnly?: boolean }
 
@@ -15,6 +16,7 @@ export default class GameOverScene extends Phaser.Scene {
   create() {
     const { width, height } = this.scale;
     this.add.rectangle(0, 0, width, height, 0x0b1021).setOrigin(0);
+    const goToMainMenu = () => this.scene.start("MainMenuScene");
 
     const player = this.registry.get("player") as PlayerStateStore | undefined;
 
@@ -76,9 +78,40 @@ export default class GameOverScene extends Phaser.Scene {
       backgroundColor: "#312e81",
       padding: { left: 20, right: 20, top: 10, bottom: 10 },
     }).setOrigin(0.5).setInteractive({ useHandCursor: true });
-    btn.on("pointerdown", () => this.scene.start("MainMenuScene"));
-    this.input.keyboard!.once("keydown-SPACE", () => this.scene.start("MainMenuScene"));
-    this.input.keyboard!.once("keydown-ENTER", () => this.scene.start("MainMenuScene"));
-    this.input.keyboard!.once("keydown-ESC", () => this.scene.start("MainMenuScene"));
+
+    if (this.params.viewOnly) {
+      this.add.text(cx, height - 24, t("gameOver.navigationHint"), {
+        fontFamily: "monospace", fontSize: "11px", color: "#6b7280",
+      }).setOrigin(0.5);
+
+      const navigator = new KeyboardUiNavigator(this, {
+        autoFocus: true,
+        allowSpaceActivation: true,
+      });
+
+      navigator.register({
+        target: btn,
+        onActivate: goToMainMenu,
+        metadata: { key: "main-menu", row: 0, column: 0 },
+        applyStyle: createTextFocusStyler({
+          defaultBackground: "#312e81",
+          focusedBackground: "#4338ca",
+          hoverBackground: "#4338ca",
+          focusedHoverBackground: "#4338ca",
+          defaultColor: "#e0e7ff",
+          focusedColor: "#fef3c7",
+          hoverColor: "#e0e7ff",
+          focusedHoverColor: "#fef3c7",
+        }),
+      });
+
+      this.input.keyboard?.once("keydown-ESC", goToMainMenu);
+      return;
+    }
+
+    btn.on("pointerdown", goToMainMenu);
+    this.input.keyboard!.once("keydown-SPACE", goToMainMenu);
+    this.input.keyboard!.once("keydown-ENTER", goToMainMenu);
+    this.input.keyboard!.once("keydown-ESC", goToMainMenu);
   }
 }

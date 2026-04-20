@@ -55,7 +55,7 @@
     "andMore": "…et {{count}} de plus",
     "noBadges": "Pas encore de badges. Réussissez les quiz sponsors pour en gagner !",
     "achievementsTitle": "🏆 Succès",
-    "closeHint": "ÉCHAP / I / B pour fermer",
+    "closeHint": "←/→ onglets • ENTRÉE sélectionner • ÉCHAP / I / B fermer",
     "statsName": "Nom :",
     "statsLevel": "Niveau :",
     "statsXp": "XP :",
