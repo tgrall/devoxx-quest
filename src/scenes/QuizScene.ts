@@ -11,13 +11,17 @@ interface QuizSceneData {
   onDone: () => void;
 }
 
+interface TrackedQuizQuestion extends QuizQuestion {
+  id: string;
+}
+
 export default class QuizScene extends Phaser.Scene {
   constructor() {
     super("QuizScene");
   }
 
   private params!: QuizSceneData;
-  private questions: QuizQuestion[] = [];
+  private questions: TrackedQuizQuestion[] = [];
   private idx = 0;
   private earnedXp = 0;
   private correctCount = 0;
@@ -37,14 +41,24 @@ export default class QuizScene extends Phaser.Scene {
     this.renderQuestion();
   }
 
-  private pickQuestions(sponsor: Sponsor, quizzes: QuizBundle[], n: number): QuizQuestion[] {
-    const bespoke = quizzes.find((b) => b.sponsorId === sponsor.id)?.questions || [];
-    const generic = quizzes.find((b) => b.category === "generic")?.questions || [];
+  private pickQuestions(sponsor: Sponsor, quizzes: QuizBundle[], n: number): TrackedQuizQuestion[] {
+    const player = this.registry.get("player") as PlayerStateStore;
+    const alreadyCorrect = new Set(player.value.answeredQuestions);
+
+    const bespoke = (quizzes.find((b) => b.sponsorId === sponsor.id)?.questions || []).map((q, idx) => ({
+      ...q,
+      id: `sponsor:${sponsor.id}:${idx}`,
+    }));
+    const generic = (quizzes.find((b) => b.category === "generic")?.questions || []).map((q, idx) => ({
+      ...q,
+      id: `generic:${idx}`,
+    }));
     const pool = [...bespoke, ...shuffle([...generic])];
-    const unique: QuizQuestion[] = [];
+    const unique: TrackedQuizQuestion[] = [];
     const seen = new Set<string>();
     for (const q of pool) {
-      if (!seen.has(q.q)) { seen.add(q.q); unique.push(q); }
+      if (alreadyCorrect.has(q.id)) continue;
+      if (!seen.has(q.id)) { seen.add(q.id); unique.push(q); }
       if (unique.length >= n) break;
     }
     return unique;
@@ -80,6 +94,8 @@ export default class QuizScene extends Phaser.Scene {
       wordWrap: { width: 680 }, align: "center",
     }).setOrigin(0.5);
 
+    const btnRefs: Phaser.GameObjects.Rectangle[] = [];
+
     q.choices.forEach((choice, i) => {
       const y = cy + i * 56;
       const btn = this.add.rectangle(cx, y, 640, 46, 0x312e81).setStrokeStyle(2, 0x4338ca).setInteractive({ useHandCursor: true });
@@ -87,6 +103,7 @@ export default class QuizScene extends Phaser.Scene {
         fontFamily: "monospace", fontSize: "16px", color: "#e0e7ff",
       }).setOrigin(0.5);
 
+      btnRefs.push(btn);
       btn.on("pointerover", () => btn.setFillStyle(0x4338ca));
       btn.on("pointerout", () => btn.setFillStyle(0x312e81));
       btn.on("pointerdown", () => this.onAnswer(i, q, btn, label));
@@ -98,10 +115,14 @@ export default class QuizScene extends Phaser.Scene {
 
     const keyHandler = (ev: KeyboardEvent) => {
       if (ev.key === "Escape") { this.finish(); return; }
-      const num = parseInt(ev.key, 10);
-      if (num >= 1 && num <= q.choices.length) {
+      // Support A/B/C/D (case-insensitive) and 1/2/3/4
+      const letter = ev.key.toUpperCase();
+      const letterIdx = ["A", "B", "C", "D"].indexOf(letter);
+      const numIdx = parseInt(ev.key, 10) - 1;
+      const idx = letterIdx >= 0 ? letterIdx : (numIdx >= 0 && numIdx < q.choices.length ? numIdx : -1);
+      if (idx >= 0 && idx < q.choices.length) {
         this.input.keyboard!.off("keydown", keyHandler);
-        this.onAnswer(num - 1, q, null, null);
+        this.onAnswer(idx, q, btnRefs[idx] ?? null, null);
       }
     };
     this.input.keyboard!.on("keydown", keyHandler);
@@ -110,7 +131,7 @@ export default class QuizScene extends Phaser.Scene {
 
   private onAnswer(
     pick: number,
-    q: QuizQuestion,
+    q: TrackedQuizQuestion,
     btn: Phaser.GameObjects.Rectangle | null,
     _label: Phaser.GameObjects.Text | null,
   ) {
@@ -120,6 +141,8 @@ export default class QuizScene extends Phaser.Scene {
       this.correctCount++;
       if (btn) btn.setFillStyle(0x059669);
       Sfx.correct();
+      const player = this.registry.get("player") as PlayerStateStore;
+      player.markQuestionCorrect(q.id);
     } else {
       if (btn) btn.setFillStyle(0xb91c1c);
       Sfx.wrong();

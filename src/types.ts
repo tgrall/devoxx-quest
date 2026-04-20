@@ -67,6 +67,7 @@ export interface PlayerState {
   badges: Badge[];
   visitedSponsors: string[];
   attendedTalks: string[];
+  answeredQuestions: string[];
   achievements: Record<string, Achievement>;
   createdAt: number;
   updatedAt: number;
@@ -79,5 +80,6 @@ export interface LeaderboardEntry {
   points: number;
   cards: number;
   badges: number;
+  talks?: number;
   date: number;
 }

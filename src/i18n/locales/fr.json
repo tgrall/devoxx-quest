@@ -17,6 +17,7 @@
     "points": "⭐ {{points}}",
     "cards": "🃏 {{count}}",
     "badges": "🏅 {{count}}",
+    "talks": "🎤 {{count}}/{{total}}",
     "controlHints": "I inv • B badges • M muet • ÉCHAP menu",
     "muted": "🔇 Son coupé",
     "soundOn": "🔊 Son activé"
@@ -31,7 +32,7 @@
     "sponsorHeader": "💼 {{name}}",
     "progress": "Tier : {{tier}}  ·  Question {{current}}/{{total}}",
     "noQuiz": "Aucun quiz disponible.",
-    "instructions": "Cliquez ou appuyez sur 1–4 pour répondre  •  ÉCHAP pour passer",
+    "instructions": "Cliquez ou appuyez sur A–D / 1–4 pour répondre  •  ÉCHAP pour passer",
     "complete": "Quiz terminé !",
     "results": "Correct : {{correct}}/{{total}}  ·  +{{xp}} XP  ·  +{{pts}} pts",
     "pressContinue": "Appuyez sur ESPACE pour continuer"
@@ -40,6 +41,7 @@
     "attending": "🎤 Vous assistez à un talk…",
     "with": "avec {{speakers}}",
     "absorbing": "Absorption de connaissances…",
+    "allAttended": "✅ Vous avez déjà assisté à tous les talks de cette salle !",
     "skillCard": "CARTE DE COMPÉTENCE",
     "xpAmount": "+{{xp}} XP",
     "pressContinue": "Appuyez sur ESPACE pour continuer"
@@ -66,11 +68,12 @@
   "gameOver": {
     "leaderboardTitle": "🏆 CLASSEMENT",
     "runComplete": "🎉 PARTIE TERMINÉE",
-    "finalStats": "{{name}} — Niveau {{level}} — {{xp}} XP — {{cards}} cartes — {{badges}} badges",
+    "finalStats": "{{name}} — Niveau {{level}} — {{xp}} XP — {{points}} pts — {{cards}} cartes — {{badges}} badges",
     "top10": "TOP 10",
-    "columnHeaders": "RANG  NOM                 NIVEAU  XP      CARTES  BADGES",
+    "columnHeaders": "RANG  NOM                 NIVEAU  XP      PTS     SCORE   CARTES  BADGES  TALKS",
     "noRuns": "Aucune partie. Soyez le premier !",
-    "mainMenu": "▶  Menu Principal"
+    "mainMenu": "▶  Menu Principal",
+    "scoringExplanation": "Score = XP + Points  ·  XP : talks & quiz  ·  Points : 10 par bonne réponse au quiz"
   },
   "achievements": {
     "first-steps": { "label": "Premiers Pas", "description": "Visitez votre premier sponsor." },

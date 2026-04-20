@@ -35,6 +35,7 @@ export default class GameOverScene extends Phaser.Scene {
         name: s.name,
         level: s.level,
         xp: s.xp,
+        points: s.points,
         cards: s.cards.length,
         badges: s.badges.length,
       }), {
@@ -56,12 +57,19 @@ export default class GameOverScene extends Phaser.Scene {
       }).setOrigin(0.5);
     } else {
       entries.forEach((e, i) => {
-        const line = `${String(i + 1).padStart(2, " ")}.   ${e.name.padEnd(18).slice(0, 18)}  ${String(e.level).padEnd(6)}  ${String(e.xp).padEnd(6)}  ${String(e.cards).padEnd(6)}  ${e.badges}`;
+        const pts = e.points || 0;
+        const score = e.xp + pts;
+        const talks = e.talks ?? 0;
+        const line = `${String(i + 1).padStart(2, " ")}.   ${e.name.padEnd(18).slice(0, 18)}  ${String(e.level).padEnd(6)}  ${String(e.xp).padEnd(6)}  ${String(pts).padEnd(6)}  ${String(score).padEnd(6)}  ${String(e.cards).padEnd(6)}  ${String(e.badges).padEnd(6)}  ${talks}`;
         this.add.text(cx - 320, 240 + i * 22, line, {
           fontFamily: "monospace", fontSize: "14px", color: i === 0 ? "#fde68a" : "#e0e7ff",
         });
       });
     }
+
+    this.add.text(cx, 240 + Math.max(entries.length, 1) * 22 + 16, t("gameOver.scoringExplanation"), {
+      fontFamily: "monospace", fontSize: "11px", color: "#6b7280",
+    }).setOrigin(0.5);
 
     const btn = this.add.text(cx, height - 60, t("gameOver.mainMenu"), {
       fontFamily: "monospace", fontSize: "18px", color: "#e0e7ff",

@@ -19,10 +19,17 @@ export default class TalkScene extends Phaser.Scene {
     this.add.rectangle(0, 0, width, height, 0x000000, 0.75).setOrigin(0).setInteractive();
 
     const player = this.registry.get("player") as PlayerStateStore;
-    // Pick a random talk from this room that the player hasn't attended yet; fallback to any.
+    // Pick a random talk from this room that the player hasn't attended yet.
     const state = player.value;
     const pool = this.params.talks.filter((t) => !state.attendedTalks.includes(t.id));
-    const talk = (pool.length ? pool : this.params.talks)[Math.floor(Math.random() * (pool.length || this.params.talks.length))];
+
+    // If all talks in this room have been attended, inform the player and close.
+    if (pool.length === 0) {
+      this.showAllAttended();
+      return;
+    }
+
+    const talk = pool[Math.floor(Math.random() * pool.length)];
 
     const cx = width / 2, cy = height / 2;
 
@@ -64,6 +71,21 @@ export default class TalkScene extends Phaser.Scene {
       ease: "Sine.easeInOut",
       onComplete: () => this.revealCard(talk),
     });
+  }
+
+  private showAllAttended() {
+    const { width, height } = this.scale;
+    const cx = width / 2, cy = height / 2;
+    this.add.text(cx, cy, t("talk.allAttended"), {
+      fontFamily: "monospace", fontSize: "20px", color: "#34d399",
+      wordWrap: { width: 600 }, align: "center",
+    }).setOrigin(0.5);
+    const close = () => { this.params.onDone(); this.scene.stop(); };
+    this.input.keyboard!.once("keydown-SPACE", close);
+    this.input.keyboard!.once("keydown-ENTER", close);
+    this.input.keyboard!.once("keydown-ESC", close);
+    this.input.once("pointerdown", close);
+    this.time.delayedCall(2500, close);
   }
 
   private revealCard(talk: Talk) {
