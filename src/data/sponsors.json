@@ -1,15 +1,9 @@
 [
   {
-    "id": "axa",
-    "name": "Axa",
+    "id": "groupebpce",
+    "name": "Groupebpce",
     "tier": "platinum",
-    "url": "https://recrutement.axa.fr/"
-  },
-  {
-    "id": "thalesgroup",
-    "name": "Thalesgroup",
-    "tier": "platinum",
-    "url": "https://careers.thalesgroup.com/fr/fr"
+    "url": "https://www.groupebpce.com"
   },
   {
     "id": "winamax",
@@ -18,70 +12,16 @@
     "url": "https://www.winamax.fr/"
   },
   {
-    "id": "groupebpce",
-    "name": "Groupebpce",
+    "id": "thalesgroup",
+    "name": "Thalesgroup",
     "tier": "platinum",
-    "url": "https://www.groupebpce.com"
+    "url": "https://careers.thalesgroup.com/fr/fr"
   },
   {
-    "id": "harness",
-    "name": "Harness",
+    "id": "axa",
+    "name": "Axa",
     "tier": "platinum",
-    "url": "https://www.harness.io/"
-  },
-  {
-    "id": "mirakl",
-    "name": "Mirakl",
-    "tier": "platinum",
-    "url": "https://www.mirakl.fr/"
-  },
-  {
-    "id": "herodevs",
-    "name": "Herodevs",
-    "tier": "platinum",
-    "url": "https://herodevs.com/?utm_source=conference&utm_medium=event-page&utm_campaign=2026-devoxx-france-conf-page"
-  },
-  {
-    "id": "redis",
-    "name": "Redis",
-    "tier": "platinum",
-    "url": "https://redis.com/"
-  },
-  {
-    "id": "aerospike",
-    "name": "Aerospike",
-    "tier": "platinum",
-    "url": "https://aerospike.com/"
-  },
-  {
-    "id": "microsoft",
-    "name": "Microsoft",
-    "tier": "platinum",
-    "url": "http://azure.microsoft.com/fr-fr/"
-  },
-  {
-    "id": "inoco",
-    "name": "Inoco",
-    "tier": "platinum",
-    "url": "https://www.inoco.fr/"
-  },
-  {
-    "id": "soprasteria",
-    "name": "Soprasteria",
-    "tier": "platinum",
-    "url": "https://www.soprasteria.com/"
-  },
-  {
-    "id": "credit-agricole",
-    "name": "Credit-agricole",
-    "tier": "platinum",
-    "url": "https://www.credit-agricole.com/"
-  },
-  {
-    "id": "betclicgroup",
-    "name": "Betclicgroup",
-    "tier": "platinum",
-    "url": "https://betclicgroup.com/"
+    "url": "https://recrutement.axa.fr/"
   },
   {
     "id": "swissquote",
@@ -90,58 +30,70 @@
     "url": "https://www.swissquote.com/"
   },
   {
+    "id": "inoco",
+    "name": "Inoco",
+    "tier": "platinum",
+    "url": "https://www.inoco.fr/"
+  },
+  {
+    "id": "harness",
+    "name": "Harness",
+    "tier": "platinum",
+    "url": "https://www.harness.io/"
+  },
+  {
+    "id": "herodevs",
+    "name": "Herodevs",
+    "tier": "platinum",
+    "url": "https://herodevs.com/?utm_source=conference&utm_medium=event-page&utm_campaign=2026-devoxx-france-conf-page"
+  },
+  {
     "id": "auth0",
     "name": "Auth0",
     "tier": "platinum",
     "url": "https://auth0.com/"
   },
   {
-    "id": "docker",
-    "name": "Docker",
-    "tier": "gold",
-    "url": "https://www.docker.com/"
+    "id": "redis",
+    "name": "Redis",
+    "tier": "platinum",
+    "url": "https://redis.com/"
   },
   {
-    "id": "sonarsource",
-    "name": "Sonarsource",
-    "tier": "gold",
-    "url": "https://www.sonarsource.com/"
+    "id": "credit-agricole",
+    "name": "Credit-agricole",
+    "tier": "platinum",
+    "url": "https://www.credit-agricole.com/"
   },
   {
-    "id": "murex",
-    "name": "Murex",
-    "tier": "gold",
-    "url": "https://www.murex.com/careers/home"
+    "id": "microsoft",
+    "name": "Microsoft",
+    "tier": "platinum",
+    "url": "http://azure.microsoft.com/fr-fr/"
   },
   {
-    "id": "generali",
-    "name": "Generali",
-    "tier": "gold",
-    "url": "https://carrieres.generali.fr/"
+    "id": "aerospike",
+    "name": "Aerospike",
+    "tier": "platinum",
+    "url": "https://aerospike.com/"
   },
   {
-    "id": "sncf",
-    "name": "Sncf",
-    "tier": "gold",
-    "url": "https://jobs.connect-tech.sncf/"
+    "id": "soprasteria",
+    "name": "Soprasteria",
+    "tier": "platinum",
+    "url": "https://www.soprasteria.com/"
   },
   {
-    "id": "arolla",
-    "name": "Arolla",
-    "tier": "gold",
-    "url": "https://www.arolla.fr/"
+    "id": "mirakl",
+    "name": "Mirakl",
+    "tier": "platinum",
+    "url": "https://www.mirakl.fr/"
   },
   {
-    "id": "criteo",
-    "name": "Criteo",
-    "tier": "gold",
-    "url": "https://careers.criteo.com/en/"
-  },
-  {
-    "id": "scalingo",
-    "name": "Scalingo",
-    "tier": "gold",
-    "url": "https://scalingo.com/fr?utm_source=event&utm_medium=organiser-website&utm_campaign=devoxx2026https://scalingo.com/fr?utm_source=event&utm_medium=organiser-website&utm_campaign=devoxx2026https://scalingo.com/fr?utm_source=event&utm_medium=organiser-website&utm_campaign=devoxx2026"
+    "id": "betclicgroup",
+    "name": "Betclicgroup",
+    "tier": "platinum",
+    "url": "https://betclicgroup.com/"
   },
   {
     "id": "github",
@@ -150,16 +102,16 @@
     "url": "https://github.com/enterprise"
   },
   {
-    "id": "packmind",
-    "name": "Packmind",
+    "id": "docker",
+    "name": "Docker",
     "tier": "gold",
-    "url": "https://packmind.com/?utm_source=devoxxFR2026"
+    "url": "https://www.docker.com/"
   },
   {
-    "id": "redhat",
-    "name": "Redhat",
+    "id": "murex",
+    "name": "Murex",
     "tier": "gold",
-    "url": "https://developers.redhat.com/"
+    "url": "https://www.murex.com/careers/home"
   },
   {
     "id": "clever-cloud",
@@ -168,70 +120,58 @@
     "url": "https://www.clever-cloud.com"
   },
   {
+    "id": "arolla",
+    "name": "Arolla",
+    "tier": "gold",
+    "url": "https://www.arolla.fr/"
+  },
+  {
+    "id": "packmind",
+    "name": "Packmind",
+    "tier": "gold",
+    "url": "https://packmind.com/?utm_source=devoxxFR2026"
+  },
+  {
+    "id": "criteo",
+    "name": "Criteo",
+    "tier": "gold",
+    "url": "https://careers.criteo.com/en/"
+  },
+  {
+    "id": "sonarsource",
+    "name": "Sonarsource",
+    "tier": "gold",
+    "url": "https://www.sonarsource.com/"
+  },
+  {
+    "id": "scalingo",
+    "name": "Scalingo",
+    "tier": "gold",
+    "url": "https://scalingo.com/fr?utm_source=event&utm_medium=organiser-website&utm_campaign=devoxx2026https://scalingo.com/fr?utm_source=event&utm_medium=organiser-website&utm_campaign=devoxx2026https://scalingo.com/fr?utm_source=event&utm_medium=organiser-website&utm_campaign=devoxx2026"
+  },
+  {
+    "id": "generali",
+    "name": "Generali",
+    "tier": "gold",
+    "url": "https://carrieres.generali.fr/"
+  },
+  {
     "id": "michelin",
     "name": "Michelin",
     "tier": "gold",
     "url": "https://blogit.michelin.io/"
   },
   {
-    "id": "couchbase",
-    "name": "Couchbase",
-    "tier": "silver",
-    "url": "https://www.couchbase.com/"
+    "id": "sncf",
+    "name": "Sncf",
+    "tier": "gold",
+    "url": "https://jobs.connect-tech.sncf/"
   },
   {
-    "id": "bnpparibas",
-    "name": "Bnpparibas",
-    "tier": "silver",
-    "url": "https://group.bnpparibas/emploi-carriere/metiers/it-tech-et-data"
-  },
-  {
-    "id": "sciam",
-    "name": "Sciam",
-    "tier": "silver",
-    "url": "https://www.sciam.fr/"
-  },
-  {
-    "id": "g2s-groupama-technologies",
-    "name": "G2s-groupama-technologies",
-    "tier": "silver",
-    "url": "https://www.g2s-groupama-technologies.fr/"
-  },
-  {
-    "id": "hellowork-group",
-    "name": "Hellowork-group",
-    "tier": "silver",
-    "url": "https://www.hellowork-group.com/fr/"
-  },
-  {
-    "id": "cat-amania",
-    "name": "Cat-amania",
-    "tier": "silver",
-    "url": "https://www.cat-amania.com/"
-  },
-  {
-    "id": "chainguard",
-    "name": "Chainguard",
-    "tier": "silver",
-    "url": "https://www.chainguard.dev/"
-  },
-  {
-    "id": "capgemini",
-    "name": "Capgemini",
-    "tier": "silver",
-    "url": "https://www.capgemini.com/fr-fr/evenements/devoxx-dechiffre-le-code"
-  },
-  {
-    "id": "ovhcloud",
-    "name": "Ovhcloud",
-    "tier": "silver",
-    "url": "https://www.ovhcloud.com/"
-  },
-  {
-    "id": "sonatype",
-    "name": "Sonatype",
-    "tier": "silver",
-    "url": "https://www.sonatype.com/"
+    "id": "redhat",
+    "name": "Redhat",
+    "tier": "gold",
+    "url": "https://developers.redhat.com/"
   },
   {
     "id": "xwiki",
@@ -240,10 +180,70 @@
     "url": "https://www.xwiki.com"
   },
   {
+    "id": "bnpparibas",
+    "name": "Bnpparibas",
+    "tier": "silver",
+    "url": "https://group.bnpparibas/emploi-carriere/metiers/it-tech-et-data"
+  },
+  {
+    "id": "chainguard",
+    "name": "Chainguard",
+    "tier": "silver",
+    "url": "https://www.chainguard.dev/"
+  },
+  {
+    "id": "ovhcloud",
+    "name": "Ovhcloud",
+    "tier": "silver",
+    "url": "https://www.ovhcloud.com/"
+  },
+  {
+    "id": "hellowork-group",
+    "name": "Hellowork-group",
+    "tier": "silver",
+    "url": "https://www.hellowork-group.com/fr/"
+  },
+  {
+    "id": "capgemini",
+    "name": "Capgemini",
+    "tier": "silver",
+    "url": "https://www.capgemini.com/fr-fr/evenements/devoxx-dechiffre-le-code"
+  },
+  {
+    "id": "sciam",
+    "name": "Sciam",
+    "tier": "silver",
+    "url": "https://www.sciam.fr/"
+  },
+  {
     "id": "strangebee",
     "name": "Strangebee",
     "tier": "silver",
     "url": "https://strangebee.com/"
+  },
+  {
+    "id": "couchbase",
+    "name": "Couchbase",
+    "tier": "silver",
+    "url": "https://www.couchbase.com/"
+  },
+  {
+    "id": "cat-amania",
+    "name": "Cat-amania",
+    "tier": "silver",
+    "url": "https://www.cat-amania.com/"
+  },
+  {
+    "id": "g2s-groupama-technologies",
+    "name": "G2s-groupama-technologies",
+    "tier": "silver",
+    "url": "https://www.g2s-groupama-technologies.fr/"
+  },
+  {
+    "id": "sonatype",
+    "name": "Sonatype",
+    "tier": "silver",
+    "url": "https://www.sonatype.com/"
   },
   {
     "id": "shipfox",
@@ -252,10 +252,10 @@
     "url": "https://www.shipfox.io"
   },
   {
-    "id": "goteleport",
-    "name": "Goteleport",
+    "id": "webswing",
+    "name": "Webswing",
     "tier": "bronze",
-    "url": "https://goteleport.fr/devoxx26"
+    "url": "https://www.webswing.org"
   },
   {
     "id": "oracle",
@@ -264,34 +264,10 @@
     "url": "https://ace.oracle.com/ords/r/ace/oracle-aces/home"
   },
   {
-    "id": "gehealthcare",
-    "name": "Gehealthcare",
-    "tier": "bronze",
-    "url": "https://www.gehealthcare.fr/"
-  },
-  {
-    "id": "moderne",
-    "name": "Moderne",
-    "tier": "bronze",
-    "url": "https://www.moderne.ai/"
-  },
-  {
-    "id": "wescale",
-    "name": "Wescale",
-    "tier": "bronze",
-    "url": "https://www.wescale.fr/"
-  },
-  {
     "id": "caissedesdepots",
     "name": "Caissedesdepots",
     "tier": "bronze",
     "url": "https://www.icdc.caissedesdepots.fr/"
-  },
-  {
-    "id": "tosit",
-    "name": "Tosit",
-    "tier": "bronze",
-    "url": "https://tosit.fr/"
   },
   {
     "id": "cast",
@@ -300,22 +276,46 @@
     "url": "https://cast.ai/"
   },
   {
-    "id": "uniqorn",
-    "name": "Uniqorn",
+    "id": "moderne",
+    "name": "Moderne",
     "tier": "bronze",
-    "url": "https://uniqorn.dev/"
+    "url": "https://www.moderne.ai/"
   },
   {
-    "id": "webswing",
-    "name": "Webswing",
+    "id": "goteleport",
+    "name": "Goteleport",
     "tier": "bronze",
-    "url": "https://www.webswing.org"
+    "url": "https://goteleport.fr/devoxx26"
+  },
+  {
+    "id": "wescale",
+    "name": "Wescale",
+    "tier": "bronze",
+    "url": "https://www.wescale.fr/"
+  },
+  {
+    "id": "tosit",
+    "name": "Tosit",
+    "tier": "bronze",
+    "url": "https://tosit.fr/"
   },
   {
     "id": "jawg",
     "name": "Jawg",
     "tier": "bronze",
     "url": "https://jawg.io/"
+  },
+  {
+    "id": "gehealthcare",
+    "name": "Gehealthcare",
+    "tier": "bronze",
+    "url": "https://www.gehealthcare.fr/"
+  },
+  {
+    "id": "uniqorn",
+    "name": "Uniqorn",
+    "tier": "bronze",
+    "url": "https://uniqorn.dev/"
   },
   {
     "id": "yupiik",

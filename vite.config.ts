@@ -1,9 +1,13 @@
 import { defineConfig } from "vite";
+import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
+
+const require = createRequire(import.meta.url);
+const { version } = require("./package.json");
 
 export default defineConfig({
   define: {
-    __APP_VERSION__: JSON.stringify(process.env.npm_package_version || "0.1.0"),
+    __APP_VERSION__: JSON.stringify(version),
   },
   base: "./",
   resolve: {

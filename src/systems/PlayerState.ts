@@ -111,9 +111,9 @@ export class PlayerStateStore {
     this.commit({ toast: t("toasts.cardAcquired", { emoji: rarityEmoji[card.rarity], name: card.name, xp: card.xp }) });
   }
 
-  markQuestionCorrect(questionText: string) {
-    if (!this.state.answeredQuestions.includes(questionText)) {
-      this.state.answeredQuestions.push(questionText);
+  markQuestionCorrect(questionId: string) {
+    if (!this.state.answeredQuestions.includes(questionId)) {
+      this.state.answeredQuestions.push(questionId);
       this.commit();
     }
   }

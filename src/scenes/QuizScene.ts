@@ -11,13 +11,17 @@ interface QuizSceneData {
   onDone: () => void;
 }
 
+interface TrackedQuizQuestion extends QuizQuestion {
+  id: string;
+}
+
 export default class QuizScene extends Phaser.Scene {
   constructor() {
     super("QuizScene");
   }
 
   private params!: QuizSceneData;
-  private questions: QuizQuestion[] = [];
+  private questions: TrackedQuizQuestion[] = [];
   private idx = 0;
   private earnedXp = 0;
   private correctCount = 0;
@@ -37,18 +41,24 @@ export default class QuizScene extends Phaser.Scene {
     this.renderQuestion();
   }
 
-  private pickQuestions(sponsor: Sponsor, quizzes: QuizBundle[], n: number): QuizQuestion[] {
+  private pickQuestions(sponsor: Sponsor, quizzes: QuizBundle[], n: number): TrackedQuizQuestion[] {
     const player = this.registry.get("player") as PlayerStateStore;
     const alreadyCorrect = new Set(player.value.answeredQuestions);
 
-    const bespoke = quizzes.find((b) => b.sponsorId === sponsor.id)?.questions || [];
-    const generic = quizzes.find((b) => b.category === "generic")?.questions || [];
+    const bespoke = (quizzes.find((b) => b.sponsorId === sponsor.id)?.questions || []).map((q, idx) => ({
+      ...q,
+      id: `sponsor:${sponsor.id}:${idx}`,
+    }));
+    const generic = (quizzes.find((b) => b.category === "generic")?.questions || []).map((q, idx) => ({
+      ...q,
+      id: `generic:${idx}`,
+    }));
     const pool = [...bespoke, ...shuffle([...generic])];
-    const unique: QuizQuestion[] = [];
+    const unique: TrackedQuizQuestion[] = [];
     const seen = new Set<string>();
     for (const q of pool) {
-      if (alreadyCorrect.has(q.q)) continue;
-      if (!seen.has(q.q)) { seen.add(q.q); unique.push(q); }
+      if (alreadyCorrect.has(q.id)) continue;
+      if (!seen.has(q.id)) { seen.add(q.id); unique.push(q); }
       if (unique.length >= n) break;
     }
     return unique;
@@ -121,7 +131,7 @@ export default class QuizScene extends Phaser.Scene {
 
   private onAnswer(
     pick: number,
-    q: QuizQuestion,
+    q: TrackedQuizQuestion,
     btn: Phaser.GameObjects.Rectangle | null,
     _label: Phaser.GameObjects.Text | null,
   ) {
@@ -132,7 +142,7 @@ export default class QuizScene extends Phaser.Scene {
       if (btn) btn.setFillStyle(0x059669);
       Sfx.correct();
       const player = this.registry.get("player") as PlayerStateStore;
-      player.markQuestionCorrect(q.q);
+      player.markQuestionCorrect(q.id);
     } else {
       if (btn) btn.setFillStyle(0xb91c1c);
       Sfx.wrong();
