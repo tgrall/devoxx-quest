@@ -73,7 +73,8 @@
     "columnHeaders": "RANG  NOM                 NIVEAU  XP      PTS     SCORE   CARTES  BADGES  TALKS",
     "noRuns": "Aucune partie. Soyez le premier !",
     "mainMenu": "▶  Menu Principal",
-    "scoringExplanation": "Score = XP + Points  ·  XP : talks & quiz  ·  Points : 10 par bonne réponse au quiz"
+    "scoringExplanation": "Score = XP + Points  ·  XP : talks & quiz  ·  Points : 10 par bonne réponse au quiz",
+    "navigationHint": "Utilisez les fleches pour naviguer et Entree pour valider"
   },
   "achievements": {
     "first-steps": { "label": "Premiers Pas", "description": "Visitez votre premier sponsor." },
@@ -113,7 +114,8 @@
     "debugMode": "Mode Debug",
     "on": "ON",
     "off": "OFF",
-    "back": "← Retour"
+    "back": "← Retour",
+    "navigationHint": "Utilisez les fleches pour naviguer et Entree pour valider"
   },
   "loading": "Chargement de Devoxx Quest…"
 }

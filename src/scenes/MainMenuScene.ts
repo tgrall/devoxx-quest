@@ -128,9 +128,6 @@ export default class MainMenuScene extends Phaser.Scene {
       })
       .setOrigin(0.5)
       .setInteractive({ useHandCursor: true });
-    btn.on("pointerover", () => {
-      this.navigator.focusByKey(key);
-    });
     this.navigator.register({
       target: btn,
       onActivate: onClick,

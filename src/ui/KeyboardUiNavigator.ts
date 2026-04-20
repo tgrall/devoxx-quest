@@ -92,7 +92,7 @@ export function createTextFocusStyler(palette: TextFocusPalette): UiNavigationSt
 }
 
 export class KeyboardUiNavigator {
-  private readonly keyboard = this.scene.input.keyboard ?? undefined;
+  private readonly keyboard: Phaser.Input.Keyboard.KeyboardPlugin | undefined;
   private readonly options: Required<UiNavigationOptions>;
   private readonly onKeyDown = (event: KeyboardEvent) => this.handleKeyDown(event);
   private readonly onShutdown = () => this.destroy();
@@ -105,6 +105,7 @@ export class KeyboardUiNavigator {
     private readonly scene: Phaser.Scene,
     options: UiNavigationOptions = {},
   ) {
+    this.keyboard = scene.input.keyboard ?? undefined;
     this.options = {
       autoFocus: options.autoFocus ?? false,
       allowWrap: options.allowWrap ?? false,
