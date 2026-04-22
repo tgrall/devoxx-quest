@@ -6,6 +6,8 @@ import enTalks from "../i18n/locales/en-talks.json";
 import frTalks from "../i18n/locales/fr-talks.json";
 import type { QuizBundle, Sponsor, Talk } from "../types";
 import { currentLanguage, onLanguageChanged, offLanguageChanged } from "../i18n";
+import { DemoMode } from "../systems/DemoMode";
+import { createNewPlayer, PlayerStateStore } from "../systems/PlayerState";
 
 const quizzesByLang: Record<string, QuizBundle[]> = {
   en: enQuizzes as QuizBundle[],
@@ -39,6 +41,15 @@ export default class PreloadScene extends Phaser.Scene {
     };
     onLanguageChanged(langCb);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => offLanguageChanged(langCb));
+
+    // Auto-start demo mode when the URL flag is present (kiosk deployment)
+    if (DemoMode.shouldAutoStart()) {
+      DemoMode.activate("url");
+      const state = createNewPlayer(DemoMode.getConfig().playerName);
+      this.registry.set("player", new PlayerStateStore(state));
+      this.scene.start("VenueScene");
+      return;
+    }
 
     this.scene.start("MainMenuScene");
   }

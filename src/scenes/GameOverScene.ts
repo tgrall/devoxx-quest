@@ -1,9 +1,10 @@
 import Phaser from "phaser";
 import { t } from "../i18n";
 import { Leaderboard } from "../systems/Leaderboard";
-import type { PlayerStateStore } from "../systems/PlayerState";
+import { createNewPlayer, PlayerStateStore } from "../systems/PlayerState";
 import { Sfx } from "../systems/Sfx";
 import { createTextFocusStyler, KeyboardUiNavigator } from "../ui/KeyboardUiNavigator";
+import { DemoMode } from "../systems/DemoMode";
 
 interface Data { viewOnly?: boolean }
 
@@ -16,7 +17,12 @@ export default class GameOverScene extends Phaser.Scene {
   create() {
     const { width, height } = this.scale;
     this.add.rectangle(0, 0, width, height, 0x0b1021).setOrigin(0);
-    const goToMainMenu = () => this.scene.start("MainMenuScene");
+    let navigated = false;
+    const goToMainMenu = () => {
+      if (navigated) return;
+      navigated = true;
+      this.scene.start("MainMenuScene");
+    };
 
     const player = this.registry.get("player") as PlayerStateStore | undefined;
 
@@ -80,6 +86,13 @@ export default class GameOverScene extends Phaser.Scene {
     }).setOrigin(0.5).setInteractive({ useHandCursor: true });
 
     if (this.params.viewOnly) {
+      // Demo mode: auto-progress after briefly showing the leaderboard
+      if (DemoMode.isActive()) {
+        this.events.emit("demo:gameover-shown");
+        this.time.delayedCall(DemoMode.getConfig().intermissionDurationMs, goToMainMenu);
+        return;
+      }
+
       this.add.text(cx, height - 24, t("gameOver.navigationHint"), {
         fontFamily: "monospace", fontSize: "11px", color: "#6b7280",
       }).setOrigin(0.5);
@@ -106,6 +119,26 @@ export default class GameOverScene extends Phaser.Scene {
       });
 
       this.input.keyboard?.once("keydown-ESC", goToMainMenu);
+      return;
+    }
+
+    // Demo mode: auto-progress after showing run results
+    if (DemoMode.isActive()) {
+      this.events.emit("demo:gameover-shown");
+      const cfg = DemoMode.getConfig();
+      if (cfg.autoRestart) {
+        // Kiosk loop: intermission then restart with a fresh player
+        this.time.delayedCall(cfg.intermissionDurationMs, () => {
+          if (navigated) return;
+          navigated = true;
+          DemoMode.incrementLoop();
+          const freshState = createNewPlayer(cfg.playerName);
+          this.registry.set("player", new PlayerStateStore(freshState));
+          this.scene.start("VenueScene");
+        });
+      } else {
+        this.time.delayedCall(cfg.intermissionDurationMs, goToMainMenu);
+      }
       return;
     }
 

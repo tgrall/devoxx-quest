@@ -9,6 +9,7 @@
     "continueAs": "⏵  Continue as {{name}}  (L{{level}}, {{xp}} XP)",
     "leaderboard": "🏆  Leaderboard",
     "settings": "⚙  Settings",
+    "demoMode": "🖥  Demo Mode",
     "controls": "Controls: Arrows/WASD to move • SPACE to interact • I inventory • B badges • ESC menu",
     "attribution": "Data: devoxx.fr + devoxxfr2026.cfp.dev  •  Art: CC0 procedural  •  Fan project"
   },
@@ -19,6 +20,7 @@
     "badges": "🏅 {{count}}",
     "talks": "🎤 {{count}}/{{total}}",
     "controlHints": "I inv • B badges • M mute • ESC menu",
+    "demoIndicator": "🖥 DEMO",
     "muted": "🔇 Muted",
     "soundOn": "🔊 Sound on"
   },
@@ -112,6 +114,11 @@
     "resetData": "Reset Save Data",
     "resetConfirm": "Are you sure? This will delete all progress!",
     "debugMode": "Debug Mode",
+    "demoModeLabel": "Demo Mode",
+    "demoModeActive": "Active",
+    "demoModeInactive": "Off",
+    "exitDemoMode": "Exit Demo",
+    "demoModeExitConfirm": "Exit demo mode and return to main menu?",
     "on": "ON",
     "off": "OFF",
     "back": "← Back",

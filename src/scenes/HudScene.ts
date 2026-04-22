@@ -4,6 +4,7 @@ import { saveMutedPref } from "../systems/prefs";
 import type { PlayerStateStore } from "../systems/PlayerState";
 import { PLAYER_EVENTS, xpProgressToNextLevel } from "../systems/PlayerState";
 import { Sfx } from "../systems/Sfx";
+import { DemoMode } from "../systems/DemoMode";
 import type VenueScene from "./VenueScene";
 
 export default class HudScene extends Phaser.Scene {
@@ -15,6 +16,7 @@ export default class HudScene extends Phaser.Scene {
   private badgesText!: Phaser.GameObjects.Text;
   private talksText!: Phaser.GameObjects.Text;
   private hintsText!: Phaser.GameObjects.Text;
+  private demoIndicator!: Phaser.GameObjects.Text | null;
   private toastContainer!: Phaser.GameObjects.Container;
 
   constructor() {
@@ -64,6 +66,19 @@ export default class HudScene extends Phaser.Scene {
       });
     });
 
+    // Demo mode indicator (persistent badge when kiosk/demo is active)
+    if (DemoMode.isActive()) {
+      this.demoIndicator = this.add.text(this.scale.width - 190, 10, t("hud.demoIndicator"), {
+        fontFamily: "monospace",
+        fontSize: "12px",
+        color: "#fde68a",
+        backgroundColor: "#7c3aed",
+        padding: { left: 6, right: 6, top: 2, bottom: 2 },
+      });
+    } else {
+      this.demoIndicator = null;
+    }
+
     this.hintsText = this.add.text(this.scale.width - 8, 10, t("hud.controlHints"), {
       fontFamily: "monospace",
       fontSize: "11px",
@@ -82,7 +97,11 @@ export default class HudScene extends Phaser.Scene {
 
     this.refresh();
 
-    const langCb = () => { this.hintsText.setText(t("hud.controlHints")); this.refresh(); };
+    const langCb = () => {
+      this.hintsText.setText(t("hud.controlHints"));
+      if (this.demoIndicator) this.demoIndicator.setText(t("hud.demoIndicator"));
+      this.refresh();
+    };
     onLanguageChanged(langCb);
 
     player.events.on(PLAYER_EVENTS.CHANGE, () => this.refresh(), this);
