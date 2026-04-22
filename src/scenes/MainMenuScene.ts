@@ -127,8 +127,8 @@ export default class MainMenuScene extends Phaser.Scene {
    * Activates isolated save state and jumps straight into the venue.
    */
   private startDemoMode() {
-    DemoMode.activate();
-    const state = createNewPlayer(DemoMode.DEMO_PLAYER_NAME);
+    DemoMode.activate("menu");
+    const state = createNewPlayer(DemoMode.getConfig().playerName);
     this.registry.set("player", new PlayerStateStore(state));
     this.scene.start("VenueScene");
   }

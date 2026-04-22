@@ -6,7 +6,7 @@ const LEADERBOARD_KEY = "devoxx-quest:leaderboard";
 
 /** Returns the active save key — isolated when demo mode is on. */
 function resolveKey(): string {
-  return DemoMode.isActive() ? DemoMode.SAVE_KEY : KEY;
+  return DemoMode.isActive() ? DemoMode.getConfig().saveKey : KEY;
 }
 
 export const SaveSystem = {
@@ -37,6 +37,6 @@ export const SaveSystem = {
   },
 
   leaderboardKey(): string {
-    return LEADERBOARD_KEY;
+    return DemoMode.isActive() ? "devoxx-quest:demo-leaderboard" : LEADERBOARD_KEY;
   },
 };

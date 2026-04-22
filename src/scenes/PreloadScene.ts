@@ -44,8 +44,8 @@ export default class PreloadScene extends Phaser.Scene {
 
     // Auto-start demo mode when the URL flag is present (kiosk deployment)
     if (DemoMode.shouldAutoStart()) {
-      DemoMode.activate();
-      const state = createNewPlayer(DemoMode.DEMO_PLAYER_NAME);
+      DemoMode.activate("url");
+      const state = createNewPlayer(DemoMode.getConfig().playerName);
       this.registry.set("player", new PlayerStateStore(state));
       this.scene.start("VenueScene");
       return;
