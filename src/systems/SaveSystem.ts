@@ -1,12 +1,18 @@
 import type { PlayerState } from "../types";
+import { DemoMode } from "./DemoMode";
 
 const KEY = "devoxx-quest:save";
 const LEADERBOARD_KEY = "devoxx-quest:leaderboard";
 
+/** Returns the active save key — isolated when demo mode is on. */
+function resolveKey(): string {
+  return DemoMode.isActive() ? DemoMode.SAVE_KEY : KEY;
+}
+
 export const SaveSystem = {
   load(): PlayerState | null {
     try {
-      const raw = localStorage.getItem(KEY);
+      const raw = localStorage.getItem(resolveKey());
       return raw ? (JSON.parse(raw) as PlayerState) : null;
     } catch {
       return null;
@@ -16,7 +22,7 @@ export const SaveSystem = {
   save(state: PlayerState): void {
     try {
       state.updatedAt = Date.now();
-      localStorage.setItem(KEY, JSON.stringify(state));
+      localStorage.setItem(resolveKey(), JSON.stringify(state));
     } catch (err) {
       console.warn("[save] failed", err);
     }
@@ -24,7 +30,7 @@ export const SaveSystem = {
 
   clear(): void {
     try {
-      localStorage.removeItem(KEY);
+      localStorage.removeItem(resolveKey());
     } catch {
       /* noop */
     }

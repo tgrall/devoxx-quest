@@ -3,6 +3,7 @@ import { offLanguageChanged, onLanguageChanged, t } from "../i18n";
 import { SaveSystem } from "../systems/SaveSystem";
 import { createNewPlayer, PlayerStateStore } from "../systems/PlayerState";
 import { createTextFocusStyler, KeyboardUiNavigator } from "../ui/KeyboardUiNavigator";
+import { DemoMode } from "../systems/DemoMode";
 
 const menuButtonStyler = createTextFocusStyler({
   defaultBackground: "#312e81",
@@ -92,6 +93,10 @@ export default class MainMenuScene extends Phaser.Scene {
       this.scene.start("SettingsScene", { returnScene: "MainMenuScene" });
     });
 
+    this.makeButton("demo-mode", cx, cy + (existing ? 220 : 160), t("mainMenu.demoMode"), () => {
+      this.startDemoMode();
+    });
+
     this.add
       .text(cx, height - 40, t("mainMenu.controls"), {
         fontFamily: "monospace",
@@ -115,6 +120,17 @@ export default class MainMenuScene extends Phaser.Scene {
         color: "#374151",
       })
       .setOrigin(0.5);
+  }
+
+  /**
+   * In-game entrypoint for demo/kiosk mode.
+   * Activates isolated save state and jumps straight into the venue.
+   */
+  private startDemoMode() {
+    DemoMode.activate();
+    const state = createNewPlayer(DemoMode.DEMO_PLAYER_NAME);
+    this.registry.set("player", new PlayerStateStore(state));
+    this.scene.start("VenueScene");
   }
 
   private makeButton(key: string, x: number, y: number, label: string, onClick: () => void) {

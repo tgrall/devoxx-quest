@@ -9,6 +9,7 @@
     "continueAs": "⏵  Continue as {{name}}  (L{{level}}, {{xp}} XP)",
     "leaderboard": "🏆  Leaderboard",
     "settings": "⚙  Settings",
+    "demoMode": "🖥  Demo Mode",
     "controls": "Controls: Arrows/WASD to move • SPACE to interact • I inventory • B badges • ESC menu",
     "attribution": "Data: devoxx.fr + devoxxfr2026.cfp.dev  •  Art: CC0 procedural  •  Fan project"
   },

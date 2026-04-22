@@ -9,6 +9,7 @@
     "continueAs": "⏵  Continuer en tant que {{name}}  (N{{level}}, {{xp}} XP)",
     "leaderboard": "🏆  Classement",
     "settings": "⚙  Paramètres",
+    "demoMode": "🖥  Mode Démo",
     "controls": "Contrôles : Flèches/ZQSD pour se déplacer • ESPACE interagir • I inventaire • B badges • ÉCHAP menu",
     "attribution": "Données : devoxx.fr + devoxxfr2026.cfp.dev  •  Art : CC0 procédural  •  Projet de fan"
   },
