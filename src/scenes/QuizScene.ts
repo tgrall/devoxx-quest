@@ -4,6 +4,7 @@ import { buildSponsorBadge } from "../systems/PlayerState";
 import type { QuizBundle, QuizQuestion, Sponsor } from "../types";
 import { Sfx } from "../systems/Sfx";
 import { t } from "../i18n";
+import { DemoMode } from "../systems/DemoMode";
 
 interface QuizSceneData {
   sponsor: Sponsor;
@@ -23,6 +24,7 @@ export default class QuizScene extends Phaser.Scene {
   private params!: QuizSceneData;
   private questions: TrackedQuizQuestion[] = [];
   private idx = 0;
+  private answering = false;
   private earnedXp = 0;
   private correctCount = 0;
 
@@ -36,6 +38,7 @@ export default class QuizScene extends Phaser.Scene {
 
     this.questions = this.pickQuestions(this.params.sponsor, this.params.quizzes, 3);
     this.idx = 0;
+    this.answering = false;
     this.earnedXp = 0;
     this.correctCount = 0;
     this.renderQuestion();
@@ -65,6 +68,7 @@ export default class QuizScene extends Phaser.Scene {
   }
 
   private renderQuestion() {
+    this.answering = false;
     this.children.removeAll();
     this.add.rectangle(0, 0, this.scale.width, this.scale.height, 0x000000, 0.65).setOrigin(0).setInteractive();
 
@@ -127,6 +131,15 @@ export default class QuizScene extends Phaser.Scene {
     };
     this.input.keyboard!.on("keydown", keyHandler);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.input.keyboard?.off("keydown", keyHandler));
+
+    // Demo mode: auto-answer with the correct choice after a brief pause
+    if (DemoMode.isActive()) {
+      this.time.delayedCall(800, () => {
+        if (!this.answering) {
+          this.onAnswer(q.answer, q, btnRefs[q.answer] ?? null, null);
+        }
+      });
+    }
   }
 
   private onAnswer(
@@ -135,6 +148,9 @@ export default class QuizScene extends Phaser.Scene {
     btn: Phaser.GameObjects.Rectangle | null,
     _label: Phaser.GameObjects.Text | null,
   ) {
+    if (this.answering) return;
+    this.answering = true;
+
     const correct = pick === q.answer;
     if (correct) {
       this.earnedXp += q.xp;
@@ -182,14 +198,22 @@ export default class QuizScene extends Phaser.Scene {
       fontFamily: "monospace", fontSize: "14px", color: "#a5b4fc",
     }).setOrigin(0.5);
 
+    let closed = false;
     const close = () => {
+      if (closed) return;
+      closed = true;
       this.params.onDone();
       this.scene.stop();
     };
-    this.input.keyboard!.once("keydown-SPACE", close);
-    this.input.keyboard!.once("keydown-ENTER", close);
-    this.input.keyboard!.once("keydown-ESC", close);
-    this.time.delayedCall(3500, close);
+
+    if (DemoMode.isActive()) {
+      this.time.delayedCall(1200, close);
+    } else {
+      this.input.keyboard!.once("keydown-SPACE", close);
+      this.input.keyboard!.once("keydown-ENTER", close);
+      this.input.keyboard!.once("keydown-ESC", close);
+      this.time.delayedCall(3500, close);
+    }
   }
 }
 

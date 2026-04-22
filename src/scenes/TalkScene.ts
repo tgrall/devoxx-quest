@@ -4,6 +4,7 @@ import { buildSkillCard } from "../systems/PlayerState";
 import type { Talk } from "../types";
 import { Sfx } from "../systems/Sfx";
 import { t } from "../i18n";
+import { DemoMode } from "../systems/DemoMode";
 
 interface TalkSceneData { talks: Talk[]; onDone: () => void }
 
@@ -80,12 +81,18 @@ export default class TalkScene extends Phaser.Scene {
       fontFamily: "monospace", fontSize: "20px", color: "#34d399",
       wordWrap: { width: 600 }, align: "center",
     }).setOrigin(0.5);
-    const close = () => { this.params.onDone(); this.scene.stop(); };
-    this.input.keyboard!.once("keydown-SPACE", close);
-    this.input.keyboard!.once("keydown-ENTER", close);
-    this.input.keyboard!.once("keydown-ESC", close);
-    this.input.once("pointerdown", close);
-    this.time.delayedCall(2500, close);
+    let closed = false;
+    const close = () => { if (closed) return; closed = true; this.params.onDone(); this.scene.stop(); };
+
+    if (DemoMode.isActive()) {
+      this.time.delayedCall(1500, close);
+    } else {
+      this.input.keyboard!.once("keydown-SPACE", close);
+      this.input.keyboard!.once("keydown-ENTER", close);
+      this.input.keyboard!.once("keydown-ESC", close);
+      this.input.once("pointerdown", close);
+      this.time.delayedCall(2500, close);
+    }
   }
 
   private revealCard(talk: Talk) {
@@ -132,12 +139,18 @@ export default class TalkScene extends Phaser.Scene {
       fontFamily: "monospace", fontSize: "13px", color: "#6b7280",
     }).setOrigin(0.5);
 
-    const close = () => { this.params.onDone(); this.scene.stop(); };
-    this.input.keyboard!.once("keydown-SPACE", close);
-    this.input.keyboard!.once("keydown-ENTER", close);
-    this.input.keyboard!.once("keydown-ESC", close);
-    this.input.once("pointerdown", close);
-    this.time.delayedCall(6000, close);
+    let closed = false;
+    const close = () => { if (closed) return; closed = true; this.params.onDone(); this.scene.stop(); };
+
+    if (DemoMode.isActive()) {
+      this.time.delayedCall(2000, close);
+    } else {
+      this.input.keyboard!.once("keydown-SPACE", close);
+      this.input.keyboard!.once("keydown-ENTER", close);
+      this.input.keyboard!.once("keydown-ESC", close);
+      this.input.once("pointerdown", close);
+      this.time.delayedCall(6000, close);
+    }
   }
 }
 
