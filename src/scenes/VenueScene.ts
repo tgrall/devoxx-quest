@@ -4,6 +4,9 @@ import type { PlayerStateStore } from "../systems/PlayerState";
 import type { QuizBundle, Sponsor, Talk } from "../types";
 import { evaluateAchievements } from "../systems/Achievements";
 import { Sfx } from "../systems/Sfx";
+import { DemoDirector } from "../systems/DemoDirector";
+import type { DemoNavTarget } from "../systems/DemoDirector";
+import { DemoMode } from "../systems/DemoMode";
 
 const TILE = 32;
 const MAP_W = 40; // tiles
@@ -56,6 +59,7 @@ export default class VenueScene extends Phaser.Scene {
   private playerStore!: PlayerStateStore;
 
   private paused = false;
+  private demoDirector: DemoDirector | null = null;
 
   constructor() {
     super("VenueScene");
@@ -132,9 +136,17 @@ export default class VenueScene extends Phaser.Scene {
 
     // Welcome toast
     this.playerStore.emitToast(t("venue.welcome", { name: this.playerStore.value.name }));
+
+    // Demo autopilot
+    if (DemoMode.isActive()) {
+      this.demoDirector = new DemoDirector(this.player, () => this.buildDemoTargets());
+    }
   }
 
   update() {
+    // Demo autopilot: director handles movement, targeting, and interactions
+    if (this.demoDirector?.update(this.paused)) return;
+
     if (this.paused) {
       this.player.setVelocity(0);
       this.player.anims.stop();
@@ -250,6 +262,44 @@ export default class VenueScene extends Phaser.Scene {
       sponsors: this.registry.get("sponsors") as Sponsor[],
       talks: this.registry.get("talks") as Talk[],
     });
+    this.demoDirector?.onInteractionDone();
+  }
+
+  // ---- demo autopilot target factory ----
+
+  private buildDemoTargets(): DemoNavTarget[] {
+    const targets: DemoNavTarget[] = [];
+
+    for (const npc of this.sponsorNpcs) {
+      targets.push({
+        id: `sponsor:${npc.sponsor.id}`,
+        destination: { x: npc.sprite.x, y: npc.sprite.y },
+        interact: () => this.openSponsorQuiz(npc.sponsor),
+        isComplete: () =>
+          this.playerStore.value.visitedSponsors.includes(npc.sponsor.id),
+      });
+    }
+
+    this.talkZones.forEach((tz, i) => {
+      const room = TALK_ROOMS[i];
+      if (!room) return;
+      const doorX = tileToWorld((room.x0 + room.x1) >> 1);
+      const doorY = tileToWorld(room.y1);
+      targets.push({
+        id: `talk:${tz.roomName}`,
+        // Waypoint just south of the door so the player approaches head-on
+        waypoint: { x: doorX, y: doorY + TILE },
+        // Destination inside the room where nearestTalkZone() triggers
+        destination: { x: doorX, y: doorY - TILE },
+        interact: () => this.openTalk(tz.talks),
+        isComplete: () =>
+          tz.talks.every((talk) =>
+            this.playerStore.value.attendedTalks.includes(talk.id),
+          ),
+      });
+    });
+
+    return targets;
   }
 
   // ---- map drawing ----
