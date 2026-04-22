@@ -139,13 +139,20 @@ export default class VenueScene extends Phaser.Scene {
 
     // Demo autopilot
     if (DemoMode.isActive()) {
+      DemoMode.startRun();
       this.demoDirector = new DemoDirector(this.player, () => this.buildDemoTargets());
     }
   }
 
   update() {
     // Demo autopilot: director handles movement, targeting, and interactions
-    if (this.demoDirector?.update(this.paused)) return;
+    if (this.demoDirector?.update(this.paused)) {
+      // When the run timer expires, transition to the game-over intermission
+      if (!this.paused && DemoMode.isRunExpired()) {
+        this.endDemoRun();
+      }
+      return;
+    }
 
     if (this.paused) {
       this.player.setVelocity(0);
@@ -253,6 +260,12 @@ export default class VenueScene extends Phaser.Scene {
     // ESC returns to main menu but keeps save.
     this.scene.stop("HudScene");
     this.scene.start("MainMenuScene");
+  }
+
+  /** Transition to the game-over intermission when a demo run expires. */
+  private endDemoRun() {
+    this.scene.stop("HudScene");
+    this.scene.start("GameOverScene");
   }
 
   private resume() {

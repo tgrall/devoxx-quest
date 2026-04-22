@@ -1,7 +1,7 @@
 import Phaser from "phaser";
 import { t } from "../i18n";
 import { Leaderboard } from "../systems/Leaderboard";
-import type { PlayerStateStore } from "../systems/PlayerState";
+import { createNewPlayer, PlayerStateStore } from "../systems/PlayerState";
 import { Sfx } from "../systems/Sfx";
 import { createTextFocusStyler, KeyboardUiNavigator } from "../ui/KeyboardUiNavigator";
 import { DemoMode } from "../systems/DemoMode";
@@ -89,7 +89,7 @@ export default class GameOverScene extends Phaser.Scene {
       // Demo mode: auto-progress after briefly showing the leaderboard
       if (DemoMode.isActive()) {
         this.events.emit("demo:gameover-shown");
-        this.time.delayedCall(6000, goToMainMenu);
+        this.time.delayedCall(DemoMode.getConfig().intermissionDurationMs, goToMainMenu);
         return;
       }
 
@@ -125,7 +125,20 @@ export default class GameOverScene extends Phaser.Scene {
     // Demo mode: auto-progress after showing run results
     if (DemoMode.isActive()) {
       this.events.emit("demo:gameover-shown");
-      this.time.delayedCall(8000, goToMainMenu);
+      const cfg = DemoMode.getConfig();
+      if (cfg.autoRestart) {
+        // Kiosk loop: intermission then restart with a fresh player
+        this.time.delayedCall(cfg.intermissionDurationMs, () => {
+          if (navigated) return;
+          navigated = true;
+          DemoMode.incrementLoop();
+          const freshState = createNewPlayer(cfg.playerName);
+          this.registry.set("player", new PlayerStateStore(freshState));
+          this.scene.start("VenueScene");
+        });
+      } else {
+        this.time.delayedCall(cfg.intermissionDurationMs, goToMainMenu);
+      }
       return;
     }
 
