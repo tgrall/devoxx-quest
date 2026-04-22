@@ -3,6 +3,7 @@ import { t, currentLanguage, changeLanguage, onLanguageChanged, offLanguageChang
 import { Sfx } from "../systems/Sfx";
 import { SaveSystem } from "../systems/SaveSystem";
 import { Leaderboard } from "../systems/Leaderboard";
+import { DemoMode } from "../systems/DemoMode";
 import type { PlayerStateStore } from "../systems/PlayerState";
 import {
   KeyboardUiNavigator,
@@ -25,6 +26,7 @@ const SETTINGS_NAV_KEYS = {
   reset: "settings-reset",
   debugOn: "settings-debug-on",
   debugOff: "settings-debug-off",
+  demoExit: "settings-demo-exit",
   back: "settings-back",
 } as const;
 
@@ -204,12 +206,40 @@ export default class SettingsScene extends Phaser.Scene {
       row: 4,
       column: 1,
     });
+    y += 60;
+
+    // --- Demo Mode ---
+    this.add.text(cx - 200, y, t("settings.demoModeLabel"), {
+      fontFamily: "monospace", fontSize: "18px", color: "#e0e7ff",
+    }).setOrigin(0, 0.5);
+
+    const demoActive = DemoMode.isActive();
+    const demoStatusColor = demoActive ? "#34d399" : "#6b7280";
+    this.add.text(cx + 40, y, demoActive ? t("settings.demoModeActive") : t("settings.demoModeInactive"), {
+      fontFamily: "monospace", fontSize: "16px", color: demoStatusColor,
+    }).setOrigin(0, 0.5);
+
+    if (demoActive) {
+      this.makeButton(cx + 200, y, t("settings.exitDemoMode"), () => {
+        if (window.confirm(t("settings.demoModeExitConfirm"))) {
+          DemoMode.deactivate();
+          this.registry.remove("player");
+          this.scene.stop("HudScene");
+          this.scene.start("MainMenuScene");
+        }
+      }, {
+        key: SETTINGS_NAV_KEYS.demoExit,
+        row: 5,
+        column: 0,
+        bgColor: "#7c3aed",
+      });
+    }
     y += 80;
 
     // --- Back ---
     this.makeButton(cx, height - 60, t("settings.back"), () => this.goBack(), {
       key: SETTINGS_NAV_KEYS.back,
-      row: 5,
+      row: 6,
       column: 0,
     });
 
